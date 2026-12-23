@@ -1,0 +1,9 @@
+// Cloudflare reads this when it publishes the site: the build (node pipeline/publish.mjs) puts the website in dist/,
+// and that folder is served as it is, with the headers in dist/_headers.
+{
+  "name": "virtualfit",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

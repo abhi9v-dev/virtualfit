@@ -47,7 +47,7 @@ Store pieces get their score and suggestions straight away. Showing them on the 
 ## Put it online, free
 
 1. Put the `virtualfit` folder in a public GitHub repository, with the folder as the repository's top level.
-2. In Cloudflare Pages, choose *Create*, then *Pages*, then *Connect to Git*, and pick the repository. Set the framework preset to *None*, the build command to `node pipeline/publish.mjs` and the build output directory to `dist`. Every commit is published.
+2. In Cloudflare, under *Workers & Pages*, choose *Create* and connect the repository. As a Worker (the newer setup), set the build command to `node pipeline/publish.mjs` and the deploy command to `npx wrangler deploy`; `wrangler.jsonc` tells it to serve `dist/`. As Pages, set the framework preset to *None*, the build command to `node pipeline/publish.mjs` and the build output directory to `dist`. Every commit is published.
    The build copies only the website into `dist/`: the page, its styles and scripts, `img/` and this week's catalogue. The pipeline, the feeds and the try-on test files stay in the repository and are not served.
 3. In the repository's settings, under Secrets and variables, then Actions, add a secret named `VF_FEEDS` with your feed lines.
 4. `.github/workflows/weekly.yml` runs every Monday at 06:00 in India. It refreshes the catalogue and commits it, and Cloudflare publishes the commit. You can also start it from the Actions tab.
