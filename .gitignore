@@ -1,0 +1,7 @@
+# Store feeds are downloaded fresh each week and not kept in the repo; the sample one is
+pipeline/feeds/*
+!pipeline/feeds/sample.json
+# What Cloudflare publishes is built from the site by pipeline/publish.mjs; it is not kept in the repo
+dist/
+# The try-on test pictures: rebuilt by pipeline/tryon/make-inputs.mjs, and too big to keep
+pipeline/tryon/vf-tryon-test.zip

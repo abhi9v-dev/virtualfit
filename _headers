@@ -1,0 +1,6 @@
+# Cloudflare Pages reads this file. Every file is checked for a newer copy on each visit (the Pages default),
+# so a change shows up at once; these lines only add a few safety headers.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN

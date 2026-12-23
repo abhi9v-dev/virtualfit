@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "Fitting Room",
+  "theme": "loom",
+  "axes": "light/roman-serif/cool",
+  "hero": "Counter",
+  "nav": "floating paper bar",
+  "footer": "mast",
+  "imagery": "the brief's room photograph, model sheet and garment sheet; no library photos",
+  "photos": [],
+  "entry": "the arc spreads in and the model scans into the first piece",
+  "fingerprint": "counter-arc/rows/indigo-claim/pinned-figure/rows/mast",
+  "sections": [
+   "Hero (Counter: the arc of ten cards and the model)",
+   "Rows (the range, five pieces)",
+   "Statement (indigo claim band)",
+   "Pinned (how a piece goes on, the figure scans per step)",
+   "Rows (delivery and returns)",
+   "Footer (mast)"
+  ],
+  "signature": "the arc of ten cards that scans the piece in front onto the model",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "virtual try-on clothing website from the VirtualFit spatial try-on arc brief, retheme away from frosted glass",
+  "date": "2026-12-17",
+  "mode": "build"
+ }
+]

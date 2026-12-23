@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<!-- Prices, sizes, "Add to bag", the menu's Shop and Delivery, and the delivery section are left out while the site is about the try-on. To bring them back, remove data-prices="off": the script then adds them, from each piece's p below. -->
+<html lang="en" data-prices="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VirtualFit, see the clothes on the model before you buy</title>
+  <meta name="description" content="Everyday tops, the Offcut drop and two kinds of trousers, tried on a model in a living room before you choose a colour.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" fetchpriority="high" href="img/model.webp?v=2">
+  <link rel="preload" as="image" href="img/garments.webp">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container">
+      <div class="nav__bar">
+        <a class="wordmark" href="#top" aria-label="VirtualFit, home">VirtualFit</a>
+        <nav class="nav__menu" aria-label="Main">
+          <ul class="nav__links" data-nav-links>
+            <li data-js-only><a href="#pair">Outfit score</a></li>
+            <li><a href="#how">How it works</a></li>
+          </ul>
+          <a class="btn btn--quiet" href="#range" data-nav-go>Browse pieces</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="fit" id="top" aria-labelledby="fit-h">
+      <figure class="fit__room" data-slot="room" data-alt="Your own room or studio, landscape 16:9, 2400px wide or more, a plain wall in the middle where the model stands">
+        <img src="img/room.webp" width="2400" height="1357" sizes="100vw" alt="A bright living room with plants by the window, a beige sofa and an oak shelf" fetchpriority="high" decoding="async">
+      </figure>
+
+      <div class="container fit__headwrap">
+        <div class="fit__head">
+          <h1 id="fit-h">Pick a piece, see it worn</h1>
+          <p class="lead">Drag the arc and the model changes into the piece in front.</p>
+        </div>
+      </div>
+
+      <div class="fit__stage" data-stage tabindex="0" role="group" aria-label="Pieces on the arc. Use the left and right arrow keys to turn it, or pick one in the range below.">
+        <ul class="arc">
+          <li class="card"><span class="card__g"><i style="--gx: 1.14%; --gy: 3.06%"></i></span><span class="card__txt"><span class="card__name">Basic T-shirt</span></span></li>
+          <li class="card"><span class="card__g"><i style="--gx: 49.7%; --gy: 1.39%"></i></span><span class="card__txt"><span class="card__name">Basic Sweater</span></span></li>
+          <li class="card"><span class="card__g"><i style="--gx: 98.2%; --gy: 3.33%"></i></span><span class="card__txt"><span class="card__name">Linen Shirt</span></span></li>
+          <li class="card"><span class="card__g"><i style="--gx: 1.14%; --gy: 93.3%"></i></span><span class="card__txt"><span class="card__name">Grey Hoodie</span></span></li>
+          <li class="card"><span class="card__g"><i style="--gx: 49.7%; --gy: 95.3%"></i></span><span class="card__txt"><span class="card__name">Ringer Tee</span></span></li>
+          <li class="card" aria-hidden="true" data-dup><span class="card__g"><i style="--gx: 1.14%; --gy: 3.06%"></i></span><span class="card__txt"><span class="card__name">Basic T-shirt</span></span></li>
+          <li class="card" aria-hidden="true" data-dup><span class="card__g"><i style="--gx: 49.7%; --gy: 1.39%"></i></span><span class="card__txt"><span class="card__name">Basic Sweater</span></span></li>
+          <li class="card" aria-hidden="true" data-dup><span class="card__g"><i style="--gx: 98.2%; --gy: 3.33%"></i></span><span class="card__txt"><span class="card__name">Linen Shirt</span></span></li>
+          <li class="card" aria-hidden="true" data-dup><span class="card__g"><i style="--gx: 1.14%; --gy: 93.3%"></i></span><span class="card__txt"><span class="card__name">Grey Hoodie</span></span></li>
+          <li class="card" aria-hidden="true" data-dup><span class="card__g"><i style="--gx: 49.7%; --gy: 95.3%"></i></span><span class="card__txt"><span class="card__name">Ringer Tee</span></span></li>
+        </ul>
+      </div>
+
+      <div class="fit__model fig-host" data-model role="img" aria-label="The model wearing the Basic T-shirt">
+        <span class="fig fig--cur" data-cur></span>
+        <span class="fig fig--next" data-next></span>
+        <span class="fig__grid" data-grid></span>
+        <span class="fig__scan" data-scan></span>
+      </div>
+
+      <button class="fit__arrow fit__arrow--prev" type="button" data-step="-1" aria-label="Previous piece"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+      <button class="fit__arrow fit__arrow--next" type="button" data-step="1" aria-label="Next piece"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>
+      <fieldset class="fit__cats">
+        <legend class="visually-hidden">What the arc holds</legend>
+        <input type="radio" name="cat" id="cat-top" value="top" checked><label for="cat-top">Tops</label>
+        <input type="radio" name="cat" id="cat-offcut" value="offcut"><label for="cat-offcut">Offcut</label>
+        <input type="radio" name="cat" id="cat-bottom" value="bottom"><label for="cat-bottom">Bottoms</label>
+      </fieldset>
+    </section>
+
+    <form class="buy" data-buy data-endpoint="" novalidate aria-label="The piece on the model">
+      <div class="buy__thumb" aria-hidden="true"><i data-thumb style="--gx: 1.14%; --gy: 3.06%"></i></div>
+      <div class="buy__info" aria-live="polite">
+        <p class="buy__name"><span class="ln" data-roll="name"><span>Basic T-shirt</span></span></p>
+        <a class="buy__match" href="#pair" data-match hidden>Match <span data-match-n></span><span class="visually-hidden"> out of 100, see why</span></a>
+      </div>
+      <template data-sizes>
+      <fieldset class="buy__set buy__sizes">
+        <legend>Size</legend>
+        <div class="buy__opts">
+          <input type="radio" name="size" id="size-s" value="S"><label for="size-s">S</label>
+          <input type="radio" name="size" id="size-m" value="M" checked><label for="size-m">M</label>
+          <input type="radio" name="size" id="size-l" value="L"><label for="size-l">L</label>
+          <input type="radio" name="size" id="size-xl" value="XL"><label for="size-xl">XL</label>
+        </div>
+      </fieldset>
+      </template>
+      <fieldset class="buy__set buy__colours">
+        <legend><span class="ln" data-roll="colour"><span>Colour: White</span></span></legend>
+        <div class="buy__opts" data-colours>
+          <input type="radio" name="colour" id="colour-0" value="White" checked><label for="colour-0" style="--sw: var(--sw-tee-0)"><span class="visually-hidden">White</span></label>
+          <input type="radio" name="colour" id="colour-1" value="Ash"><label for="colour-1" style="--sw: var(--sw-tee-1)"><span class="visually-hidden">Ash</span></label>
+          <input type="radio" name="colour" id="colour-2" value="Charcoal"><label for="colour-2" style="--sw: var(--sw-tee-2)"><span class="visually-hidden">Charcoal</span></label>
+          <input type="radio" name="colour" id="colour-3" value="Navy"><label for="colour-3" style="--sw: var(--sw-tee-3)"><span class="visually-hidden">Navy</span></label>
+        </div>
+      </fieldset>
+      <p class="buy__help" data-help aria-live="polite"></p>
+    </form>
+
+    <section class="pair" id="pair" aria-labelledby="pair-h" data-pair data-js-only>
+      <div class="container pair__grid">
+        <div class="pair__now" aria-live="polite">
+          <h2 id="pair-h">How the outfit scores</h2>
+          <p class="pair__score"><span class="pair__n" data-pair-n></span><span class="pair__label" data-pair-label></span></p>
+          <ul class="pair__why" data-pair-why></ul>
+          <p class="pair__note">Scored on colour, pattern and dress level.</p>
+        </div>
+        <div class="pair__recs">
+          <h3 class="pair__h" data-pair-h></h3>
+          <ol class="pair__list" data-pair-list></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="range" id="range" aria-labelledby="range-h">
+      <div class="container">
+        <div class="head">
+          <h2 id="range-h">Nineteen pieces to try on</h2>
+          <p class="lead">Everyday tops, the Offcut drop and two kinds of trousers, all in one place.</p>
+        </div>
+        <fieldset class="filter" data-filter data-js-only>
+          <legend>Filter</legend>
+          <input type="radio" name="kind" id="kind-all" value="all" checked><label for="kind-all">All <span data-count></span></label>
+          <input type="radio" name="kind" id="kind-top" value="top"><label for="kind-top">Topwear <span data-count></span></label>
+          <input type="radio" name="kind" id="kind-bottom" value="bottom"><label for="kind-bottom">Bottomwear <span data-count></span></label>
+          <input type="radio" name="kind" id="kind-offcut" value="offcut"><label for="kind-offcut">Offcut <span data-count></span></label>
+          <input type="radio" name="kind" id="kind-tshirt" value="tshirt"><label for="kind-tshirt">T-shirts <span data-count></span></label>
+          <input type="radio" name="kind" id="kind-shirt" value="shirt"><label for="kind-shirt">Shirts <span data-count></span></label>
+          <input type="radio" name="kind" id="kind-knit" value="knit"><label for="kind-knit">Sweaters and hoodies <span data-count></span></label>
+          <input type="radio" name="kind" id="kind-jacket" value="jacket"><label for="kind-jacket">Jackets <span data-count></span></label>
+        </fieldset>
+        <p class="visually-hidden" data-filter-said aria-live="polite"></p>
+        <ul class="sheet" data-sheet>
+          <li class="sheet__row" data-kind="top tshirt">
+            <div class="sheet__thumb" aria-hidden="true"><i style="--gx: 1.14%; --gy: 3.06%"></i></div>
+            <div class="sheet__name"><h3>Basic T-shirt</h3><p class="sheet__colours">White, ash, charcoal and navy</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-tee-0)"></li><li style="--sw: var(--sw-tee-1)"></li><li style="--sw: var(--sw-tee-2)"></li><li style="--sw: var(--sw-tee-3)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:0">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top tshirt" data-js-only>
+            <div class="sheet__thumb" aria-hidden="true"><i data-paint="top:1" style="--gx: 1.14%; --gy: 3.06%"></i></div>
+            <div class="sheet__name"><h3>Breton Tee</h3><p class="sheet__colours">Navy, black or red stripes, or reversed</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li class="sw--stripe" style="--sw: var(--sw-breton-0); --sw2: var(--sw-breton-0-t)"></li><li class="sw--stripe" style="--sw: var(--sw-breton-1); --sw2: var(--sw-breton-1-t)"></li><li class="sw--stripe" style="--sw: var(--sw-breton-2); --sw2: var(--sw-breton-2-t)"></li><li class="sw--stripe" style="--sw: var(--sw-breton-3); --sw2: var(--sw-breton-3-t)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:1">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top tshirt">
+            <div class="sheet__thumb" aria-hidden="true"><i style="--gx: 49.7%; --gy: 95.3%"></i></div>
+            <div class="sheet__name"><h3>Ringer Tee</h3><p class="sheet__colours">White, cream or grey with a contrast trim</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-ringer-0); --sw2: var(--sw-ringer-0-t)"></li><li style="--sw: var(--sw-ringer-1); --sw2: var(--sw-ringer-1-t)"></li><li style="--sw: var(--sw-ringer-2); --sw2: var(--sw-ringer-2-t)"></li><li style="--sw: var(--sw-ringer-3); --sw2: var(--sw-ringer-3-t)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:2">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top knit">
+            <div class="sheet__thumb" aria-hidden="true"><i style="--gx: 49.7%; --gy: 1.39%"></i></div>
+            <div class="sheet__name"><h3>Basic Sweater</h3><p class="sheet__colours">White, oat, sage and black</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-sweater-0)"></li><li style="--sw: var(--sw-sweater-1)"></li><li style="--sw: var(--sw-sweater-2)"></li><li style="--sw: var(--sw-sweater-3)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:3">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top knit" data-js-only>
+            <div class="sheet__thumb" aria-hidden="true"><i data-paint="top:4" style="--gx: 49.7%; --gy: 1.39%"></i></div>
+            <div class="sheet__name"><h3>Striped Sweater</h3><p class="sheet__colours">Navy, black or forest stripes, or reversed</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li class="sw--stripe" style="--sw: var(--sw-stripe-0); --sw2: var(--sw-stripe-0-t)"></li><li class="sw--stripe" style="--sw: var(--sw-stripe-1); --sw2: var(--sw-stripe-1-t)"></li><li class="sw--stripe" style="--sw: var(--sw-stripe-2); --sw2: var(--sw-stripe-2-t)"></li><li class="sw--stripe" style="--sw: var(--sw-stripe-3); --sw2: var(--sw-stripe-3-t)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:4">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top shirt">
+            <div class="sheet__thumb" aria-hidden="true"><i style="--gx: 98.2%; --gy: 3.33%"></i></div>
+            <div class="sheet__name"><h3>Linen Shirt</h3><p class="sheet__colours">White, sand, sky and olive</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-linen-0)"></li><li style="--sw: var(--sw-linen-1)"></li><li style="--sw: var(--sw-linen-2)"></li><li style="--sw: var(--sw-linen-3)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:5">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top shirt" data-js-only>
+            <div class="sheet__thumb" aria-hidden="true"><i data-paint="top:6" style="--gx: 98.2%; --gy: 3.33%"></i></div>
+            <div class="sheet__name"><h3>Gingham Shirt</h3><p class="sheet__colours">Navy, green, red or black check on white</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li class="sw--check" style="--sw: var(--sw-gingham-0); --sw2: var(--sw-gingham-0-t)"></li><li class="sw--check" style="--sw: var(--sw-gingham-1); --sw2: var(--sw-gingham-1-t)"></li><li class="sw--check" style="--sw: var(--sw-gingham-2); --sw2: var(--sw-gingham-2-t)"></li><li class="sw--check" style="--sw: var(--sw-gingham-3); --sw2: var(--sw-gingham-3-t)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:6">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top knit">
+            <div class="sheet__thumb" aria-hidden="true"><i style="--gx: 1.14%; --gy: 93.3%"></i></div>
+            <div class="sheet__name"><h3>Grey Hoodie</h3><p class="sheet__colours">Heather, bone, forest and black</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-hoodie-0)"></li><li style="--sw: var(--sw-hoodie-1)"></li><li style="--sw: var(--sw-hoodie-2)"></li><li style="--sw: var(--sw-hoodie-3)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="top:7">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut tshirt">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/skull.webp')"></i></div>
+            <div class="sheet__name"><h3>Skull Wings Tee</h3><p class="sheet__colours">Washed grey</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-skull-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:8">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut tshirt">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/black.webp')"></i></div>
+            <div class="sheet__name"><h3>Heavyweight Tee</h3><p class="sheet__colours">Black</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-black-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:9">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut tshirt">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/rose.webp')"></i></div>
+            <div class="sheet__name"><h3>Rose and Chain Tee</h3><p class="sheet__colours">Black</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-rose-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:10">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut tshirt">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/heart.webp?v=2')"></i></div>
+            <div class="sheet__name"><h3>Broken Heart Tee</h3><p class="sheet__colours">Washed grey</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-heart-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:11">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut knit">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/crew.webp?v=2')"></i></div>
+            <div class="sheet__name"><h3>Offcut Crewneck</h3><p class="sheet__colours">Washed charcoal</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-crew-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:12">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut tshirt">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/restock.webp?v=2')"></i></div>
+            <div class="sheet__name"><h3>No Restocks Longsleeve</h3><p class="sheet__colours">White</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-restock-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:13">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut jacket">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/varsity.webp')"></i></div>
+            <div class="sheet__name"><h3>Varsity Jacket</h3><p class="sheet__colours">Red body, cream sleeves</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-varsity-0); --sw2: var(--sw-oc-varsity-0-t)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:14">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut knit">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/hoodie.webp?v=2')"></i></div>
+            <div class="sheet__name"><h3>Offcut Hoodie</h3><p class="sheet__colours">Black</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-hoodie-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:15">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="top offcut knit">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-file" style="--img: url('img/offcut/zip.webp')"></i></div>
+            <div class="sheet__name"><h3>Zip Hoodie</h3><p class="sheet__colours">Black, red stitching</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-oc-zip-0)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="offcut:16">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="bottom">
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-legs"></i></div>
+            <div class="sheet__name"><h3>Straight Fit Pants</h3><p class="sheet__colours">Charcoal, navy, black, stone and olive</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-pants-0)"></li><li style="--sw: var(--sw-pants-1)"></li><li style="--sw: var(--sw-pants-2)"></li><li style="--sw: var(--sw-pants-3)"></li><li style="--sw: var(--sw-pants-4)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="bottom:0">Try it on</button>
+          </li>
+          <li class="sheet__row" data-kind="bottom" data-js-only>
+            <div class="sheet__thumb" aria-hidden="true"><i class="is-legs" data-paint="bottom:1"></i></div>
+            <div class="sheet__name"><h3>Straight Fit Jeans</h3><p class="sheet__colours">Indigo, light wash, black and grey</p></div>
+            <ul class="sheet__swatches" aria-hidden="true"><li style="--sw: var(--sw-jeans-0)"></li><li style="--sw: var(--sw-jeans-1)"></li><li style="--sw: var(--sw-jeans-2)"></li><li style="--sw: var(--sw-jeans-3)"></li></ul>
+            <button class="link sheet__try" type="button" data-try="bottom:1">Try it on</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="claim" aria-label="Why one model">
+      <div class="container">
+        <p>One model in one room, so the only thing that changes is the clothes.</p>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-h">
+      <div class="container">
+        <div class="head">
+          <h2 id="how-h">How a piece goes on</h2>
+          <p class="lead">Three moves, all on this page.</p>
+        </div>
+        <div class="how__body">
+          <div class="how__stage">
+            <div class="how__well">
+              <div class="how__model fig-host" data-how-model role="img" aria-label="The model wearing the Basic T-shirt">
+                <span class="fig fig--cur is-on" data-cur></span>
+                <span class="fig fig--next" data-next></span>
+                <span class="fig__grid" data-grid></span>
+                <span class="fig__scan" data-scan></span>
+              </div>
+            </div>
+          </div>
+          <ol class="how__steps">
+            <li class="how__step" data-k="0">
+              <h3>Turn the arc</h3>
+              <p>Drag it, flick it or use the arrow keys. Switch sets; he keeps the other half on.</p>
+            </li>
+            <li class="how__step" data-k="2">
+              <h3>Watch it go on</h3>
+              <p>When the arc stops, a line passes down him and leaves him in it.</p>
+            </li>
+            <li class="how__step" data-k="3">
+              <h3>Choose a colour</h3>
+              <p>Pick one here and he is repainted in it. The bar at the bottom of the screen has the colours of whatever he wears in the fitting, and scores the outfit.</p>
+              <div class="sheet__shades how__colours" data-how-colours data-js-only></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <template data-shop>
+    <section class="delivery" id="delivery" aria-labelledby="delivery-h">
+      <div class="container delivery__grid">
+        <h2 id="delivery-h">Delivery and returns</h2>
+        <dl class="facts">
+          <div class="facts__row"><dt>Delivery</dt><dd><span class="fill" data-fill="delivery">Delivery times to be confirmed</span></dd></div>
+          <div class="facts__row"><dt>Returns</dt><dd><span class="fill" data-fill="returns">Returns window to be confirmed</span></dd></div>
+          <div class="facts__row"><dt>Trying on</dt><dd>Free, and no photo of you is needed.</dd></div>
+        </dl>
+      </div>
+    </section>
+    </template>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__mark">VirtualFit</p>
+      <ul class="footer__links">
+        <li><a href="#range">The range</a></li>
+        <li><a href="#how">How it works</a></li>
+        <template data-shop><li><a href="#delivery">Delivery and returns</a></li></template>
+        <li><a href="#top">Back to the fitting</a></li>
+      </ul>
+      <p class="footer__meta">© 2026 VirtualFit</p>
+    </div>
+  </footer>
+
+  <script src="data/catalogue.js?v=2"></script>
+  <script src="js/stylist.js?v=3"></script>
+  <script>
+  (() => {
+    /* ---------- The range. Tops stand on the model sheet (fig) and the garment sheet (garm); a patterned piece is painted
+       over the plain one it is cut like. Colours live in styles.css as --sw-<id>-<n>, the second colour of a pattern or trim as -t.
+       A price of null shows as "Price to come" until the shop sets it; no price shows at all while <html> has data-prices="off". ---------- */
+    const TOPS = [
+      { id: 'tee', n: 'Basic T-shirt', p: 45, fig: 0, garm: 0, short: true, c: ['White', 'Ash', 'Charcoal', 'Navy'] },
+      { id: 'breton', n: 'Breton Tee', p: null, fig: 0, garm: 0, short: true, pat: { kind: 'stripe-h', n: 15, duty: 0.38 }, c: ['Ecru / Navy', 'White / Black', 'Ecru / Red', 'Navy / Ecru'] },
+      { id: 'ringer', n: 'Ringer Tee', p: 55, fig: 4, garm: 4, short: true, trim: true, c: ['White / Black', 'Cream / Navy', 'Grey / Red', 'White / Green'] },
+      { id: 'sweater', n: 'Basic Sweater', p: 105, fig: 1, garm: 1, c: ['White', 'Oat', 'Sage', 'Black'] },
+      { id: 'stripe', n: 'Striped Sweater', p: null, fig: 1, garm: 1, pat: { kind: 'stripe-h', n: 9, duty: 0.5 }, c: ['Oat / Navy', 'Grey / Black', 'Ecru / Forest', 'Navy / Oat'] },
+      { id: 'linen', n: 'Linen Shirt', p: 95, fig: 2, garm: 2, c: ['White', 'Sand', 'Sky', 'Olive'] },
+      { id: 'gingham', n: 'Gingham Shirt', p: null, fig: 2, garm: 2, pat: { kind: 'check', n: 24, duty: 0.5 }, c: ['White / Navy', 'White / Green', 'White / Red', 'White / Black'] },
+      { id: 'hoodie', n: 'Grey Hoodie', p: 110, fig: 3, garm: 3, c: ['Heather', 'Bone', 'Forest', 'Black'] },
+      /* The Offcut drop: each piece is photographed flat (oc, its outline on the Offcut sheet) and laid over the plain one it is cut like */
+      { id: 'oc-skull', drop: 'offcut', n: 'Skull Wings Tee', p: null, fig: 0, short: true, oc: [24, 179.5, 430, 593], img: 'img/offcut/skull.webp', lm: [[203, 4], [142, 6], [267, 6], [203, 50], [58, 53], [339, 53], [75, 195], [334, 208], [75, 400], [332, 400], [203, 403], [3, 175], [70, 210], [401, 172], [330, 226], [75, 282], [332, 282]], c: ['Washed grey'] },
+      { id: 'oc-black', drop: 'offcut', n: 'Heavyweight Tee', p: null, fig: 0, short: true, oc: [442.5, 179, 835.5, 592.5], img: 'img/offcut/black.webp', lm: [[198, 2], [153, 3], [244, 3], [198, 36], [61, 53], [333, 53], [72, 212], [326, 212], [66, 411], [328, 411], [198, 413], [3, 186], [69, 228], [392, 178], [328, 228], [70, 289], [328, 289]], c: ['Black'] },
+      { id: 'oc-rose', drop: 'offcut', n: 'Rose and Chain Tee', p: null, fig: 0, short: true, oc: [1626, 179, 2026, 593], img: 'img/offcut/rose.webp', lm: [[200, 3], [150, 4], [247, 4], [200, 42], [61, 53], [342, 53], [70, 212], [330, 212], [66, 411], [331, 411], [200, 413], [3, 183], [67, 228], [399, 183], [331, 228], [68, 289], [331, 289]], c: ['Black'] },
+      { id: 'oc-heart', drop: 'offcut', n: 'Broken Heart Tee', p: null, fig: 0, short: true, oc: [1228, 796.5, 1627, 1225], img: 'img/offcut/heart.webp?v=2', lm: [[198, 3], [146, 4], [250, 4], [198, 50], [56, 61], [339, 61], [64, 205], [330, 205], [58, 422], [325, 422], [198, 426], [3, 178], [61, 219], [396, 175], [328, 219], [60, 299], [327, 299]], c: ['Washed grey'] },
+      { id: 'oc-crew', drop: 'offcut', n: 'Offcut Crewneck', p: null, fig: 1, oc: [1228.5, 180, 1625.5, 598.5], img: 'img/offcut/crew.webp?v=2', lm: [[200, 3], [147, 6], [253, 6], [200, 31], [56, 62], [333, 62], [66, 161], [325, 161], [67, 397], [322, 397], [200, 405], [3, 389], [61, 394], [396, 383], [333, 392], [66, 290], [325, 290], null, [14, 224], [66, 224], [383, 224], [325, 224]], c: ['Washed charcoal'] },
+      { id: 'oc-restock', drop: 'offcut', n: 'No Restocks Longsleeve', p: null, fig: 1, oc: [453.5, 794, 833.5, 1223.5], img: 'img/offcut/restock.webp?v=2', lm: [[194, 3], [142, 4], [244, 4], [194, 36], [53, 53], [328, 53], [50, 159], [322, 159], [50, 417], [322, 417], [194, 425], [6, 403], [47, 408], [372, 400], [331, 406], [50, 300], [322, 300], null, [11, 225], [50, 225], [364, 225], [322, 225]], c: ['White'] },
+      { id: 'oc-varsity', drop: 'offcut', two: true, n: 'Varsity Jacket', p: null, fig: 1, oc: [25.5, 788.5, 418.5, 1223.5], img: 'img/offcut/varsity.webp', lm: [[198, 3], [147, 3], [250, 3], [197, 58], [53, 72], [342, 72], [75, 175], [319, 175], [75, 408], [319, 408], [197, 412], [10, 400], [58, 414], [389, 400], [336, 414], [75, 300], [319, 300], null, [14, 240], [75, 240], [383, 240], [319, 240]], c: ['Red / Cream'] },
+      { id: 'oc-hoodie', drop: 'offcut', n: 'Offcut Hoodie', p: null, fig: 3, oc: [834, 759, 1227.5, 1225.5], img: 'img/offcut/hoodie.webp?v=2', lm: [[197, 18], [100, 70], [297, 70], [197, 78], [50, 83], [342, 83], [69, 209], [328, 209], [67, 464], [333, 464], [197, 466], [4, 439], [67, 461], [392, 433], [333, 461], [69, 338], [328, 338], null, [7, 273], [69, 273], [383, 273], [328, 273]], c: ['Black'] },
+      { id: 'oc-zip', drop: 'offcut', n: 'Zip Hoodie', p: null, fig: 3, oc: [1627.5, 759.5, 2024, 1224], img: 'img/offcut/zip.webp', lm: [[197, 12], [97, 60], [303, 60], [197, 86], [53, 83], [342, 83], [69, 206], [330, 206], [69, 461], [330, 461], [197, 464], [3, 428], [58, 461], [392, 422], [339, 461], [69, 336], [330, 336], null, [7, 268], [69, 268], [383, 268], [330, 268]], c: ['Black'] },
+    ];
+    /* Bottoms are painted over the trousers he wears in every photograph */
+    const BOTTOMS = [
+      { id: 'pants', n: 'Straight Fit Pants', p: null, c: ['Charcoal', 'Navy', 'Black', 'Stone', 'Olive'] },
+      { id: 'jeans', n: 'Straight Fit Jeans', p: null, denim: true, c: ['Indigo', 'Light wash', 'Black', 'Grey'] },
+    ];
+    const FIG_X = [0.37, 25.0, 49.86, 74.77, 99.35];
+    /* His crop of the model sheet, in its pixels: 524 by 1954, below 160 of nothing. A top is looked for, and measured, in the first 1360 rows, down to his knees */
+    const FIG_CROP = 1954 / 2114, TOP_ROWS = 1360 / 1954;
+    /* Where his body is on each plain figure, in pixels of its crop less 150 from the top (the painter's landmarks: collar, neck, shoulders, armpits, hem, cuffs, waist, elbows) */
+    const FIG_LM = (() => {
+      const at = {
+        0: [[260, 150], [179, 158], [342, 154], [260, 207], [50, 218], [475, 218], [102, 400], [427, 400], [79, 796], [440, 796], [260, 800], [2, 442], [100, 462], [522, 437], [425, 462], [92, 600], [432, 600]],
+        1: [[262, 150], [182, 154], [342, 152], [260, 203], [54, 218], [467, 212], [98, 392], [433, 392], [83, 783], [433, 783], [260, 790], [4, 754], [88, 792], [518, 746], [438, 788], [98, 600], [433, 600], null, [4, 500], [96, 517], [512, 500], [433, 517]],
+        3: [[260, 112], [125, 158], [400, 167], [260, 208], [42, 223], [479, 225], [92, 417], [429, 417], [83, 788], [429, 788], [260, 792], [4, 767], [83, 800], [521, 762], [433, 800], [88, 600], [429, 600], null, [4, 517], [88, 517], [515, 517], [432, 517]],
+      };
+      const out = {};
+      for (const f in at) out[f] = at[f].map((q) => q && [q[0] / 524, (q[1] + 150) / 1360]);
+      return out;
+    })();
+    const GARM_AT = [[1.14, 3.06], [49.7, 1.39], [98.2, 3.33], [1.14, 93.3], [49.7, 95.3]];
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const phone = matchMedia('(max-width: 47.9375rem)');
+    const mod = (a, n) => ((a % n) + n) % n;
+    const spoken = (s) => s.replace(' / ', ' and ');
+    const PRICES = document.documentElement.dataset.prices !== 'off';
+    const priceText = (it) => (it.p ? '$' + it.p : 'Price to come');
+    /* As shot: the photograph shows this piece in this colour, so nothing is painted */
+    const asShot = (part, idx, j) => (part === 'top' ? !TOPS[idx].pat && !TOPS[idx].oc && !j : !BOTTOMS[idx].denim && !j);
+    /* The switch has three sets; the Offcut drop is tops too */
+    const partOf = (m) => (m === 'bottom' ? 'bottom' : 'top');
+
+    /* ---------- Colour and pattern: painted onto the garment, folds and all ----------
+       The garment is found by flood fill from his chest (or his legs) over near-neutral pixels, kept apart from skin,
+       hair and the other garment, and repainted in OKLab with its shading kept as a lightness ratio.
+       The work runs in a worker where the browser allows one. */
+    function vfTint() {
+      const LIN = new Float32Array(256);
+      for (let c = 0; c < 256; c++) { const v = c / 255; LIN[c] = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      const GAM = new Uint8ClampedArray(4097);
+      for (let i = 0; i <= 4096; i++) { const v = i / 4096; GAM[i] = Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)); }
+      const gam = (v) => GAM[v <= 0 ? 0 : v >= 1 ? 4096 : (v * 4096) | 0];
+      const toLab = (R, G, B, out) => { const r = LIN[R], g = LIN[G], b = LIN[B];
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        out[0] = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s; out[1] = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s; out[2] = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s; return out; };
+      const hex = (s) => { s = String(s).trim().replace('#', ''); return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); };
+
+      /* opts: seeds [[fx, fy]], minL, maxL, maxC, solid (alpha a garment pixel needs), armClip (the arms show below short sleeves),
+         rows and from (the part of the picture to look at, 0..1 from the top: down to rows, and starting at from),
+         trimMaxY (0..1, 0 for no trim); block: a mask of pixels that belong to another garment */
+      function analyse(data, w, h, opts, block) {
+        if (opts.rows) h = Math.round(h * opts.rows);
+        const n = w * h, L = new Float32Array(n), C = new Float32Array(n), M = new Uint8Array(n), lab = [0, 0, 0];
+        for (let i = Math.round((opts.from || 0) * h) * w, p = i * 4; i < n; i++, p += 4) { if (!data[p + 3]) continue; toLab(data[p], data[p + 1], data[p + 2], lab); L[i] = lab[0]; C[i] = Math.hypot(lab[1], lab[2]); }
+        const minA = opts.solid || 200, maxL = opts.maxL || 2, A = (i) => data[i * 4 + 3], free = (i) => !block || !block[i];
+        /* Below the sleeves, whatever lies outside the arm is the cut-out's haze or the next figure's sleeve */
+        const lo = new Int32Array(h).fill(-1), hi = new Int32Array(h).fill(w);
+        const skin = (i) => A(i) >= minA && C[i] >= 0.045 && L[i] > 0.3;
+        if (opts.armClip) for (let y = Math.round(h * 0.3); y < Math.round(h * 0.78); y++) {
+          let a = -1, b = w;
+          for (let x = 0; x < w * 0.3; x++) if (skin(y * w + x)) { a = x; break; }
+          for (let x = w - 1; x > w * 0.7; x--) if (skin(y * w + x)) { b = x; break; }
+          lo[y] = a < 0 ? -1 : a - 2; hi[y] = b >= w ? w : b + 2;
+        }
+        const inside = (i) => { const y = (i / w) | 0, x = i - y * w; return x > lo[y] && x < hi[y] && free(i); };
+        const isBody = (i) => A(i) >= minA && C[i] < opts.maxC && L[i] > opts.minL && L[i] < maxL && inside(i);
+        const trimY = Math.round((opts.trimMaxY || 0) * h);
+        const isTrim = (i) => A(i) >= minA && C[i] < 0.04 && L[i] <= opts.minL && i < trimY * w && inside(i);
+        const stack = new Int32Array(n);
+        const flood = (top, test, mark) => { while (top > 0) { const i = stack[--top], x = i % w;
+          if (x > 0 && !M[i - 1] && test(i - 1)) { M[i - 1] = mark; stack[top++] = i - 1; }
+          if (x < w - 1 && !M[i + 1] && test(i + 1)) { M[i + 1] = mark; stack[top++] = i + 1; }
+          if (i >= w && !M[i - w] && test(i - w)) { M[i - w] = mark; stack[top++] = i - w; }
+          if (i < n - w && !M[i + w] && test(i + w)) { M[i + w] = mark; stack[top++] = i + w; } } };
+        let top = 0;
+        for (const [fx, fy] of opts.seeds) { const i = Math.round(fy * (h - 1)) * w + Math.round(fx * (w - 1)); if (!M[i] && isBody(i)) { M[i] = 1; stack[top++] = i; } }
+        flood(top, isBody, 1);
+        if (trimY) { top = 0; for (let i = w; i < n - w; i++) if (!M[i] && isTrim(i) && (M[i - 1] === 1 || M[i + 1] === 1 || M[i - w] === 1 || M[i + w] === 1)) { M[i] = 2; stack[top++] = i; } flood(top, isTrim, 2); }
+        /* Holes: what the garment encloses (folds, seams, buttons) and the window's edge cannot reach */
+        const R = new Uint8Array(n), S = new Uint8Array(n); top = 0;
+        for (let x = 0; x < w; x++) for (const i of [x, n - w + x]) if (!M[i] && !R[i]) { R[i] = 1; stack[top++] = i; }
+        for (let y = 1; y < h - 1; y++) for (const i of [y * w, y * w + w - 1]) if (!M[i] && !R[i]) { R[i] = 1; stack[top++] = i; }
+        while (top > 0) { const i = stack[--top], x = i % w;
+          if (x > 0 && !R[i - 1] && !M[i - 1]) { R[i - 1] = 1; stack[top++] = i - 1; }
+          if (x < w - 1 && !R[i + 1] && !M[i + 1]) { R[i + 1] = 1; stack[top++] = i + 1; }
+          if (i >= w && !R[i - w] && !M[i - w]) { R[i - w] = 1; stack[top++] = i - w; }
+          if (i < n - w && !R[i + w] && !M[i + w]) { R[i + w] = 1; stack[top++] = i + w; } }
+        /* A large see-through patch the garment encloses is the gap between arm and body, where the photograph shows the room;
+           small ones are seams the cut-out thinned, and are cloth */
+        const hole = (i) => !M[i] && !R[i] && C[i] < 0.045 && L[i] < maxL && inside(i), seen = new Uint8Array(n);
+        for (let i = 0; i < n; i++) {
+          if (seen[i] || A(i) >= minA || !hole(i)) continue;
+          const list = [i]; seen[i] = 1;
+          for (let q = 0; q < list.length; q++) { const j = list[q], x = j % w;
+            for (const t of [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, j - w, j + w]) if (t >= 0 && t < n && !seen[t] && A(t) < minA && hole(t)) { seen[t] = 1; list.push(t); } }
+          if (list.length > 64) for (const j of list) seen[j] = 2;
+        }
+        for (let i = 0; i < n; i++) { if (seen[i] !== 2 && hole(i)) M[i] = L[i] > opts.minL || !trimY ? 1 : 2; if (M[i]) S[i] = 1; }
+        /* Thin spots and pinholes in the cut-out: a pixel mostly surrounded by garment is garment, filled from the rim inwards */
+        {
+          const I = new Uint32Array((w + 1) * (h + 1));
+          for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += M[y * w + x] === 1 ? 1 : 0; I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + row; } }
+          let cand = [];
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            const i = y * w + x;
+            if (M[i] || !inside(i) || (A(i) && (C[i] >= 0.045 || L[i] < opts.minL - 0.1 || L[i] > maxL + 0.1))) continue;
+            const x0 = Math.max(0, x - 3), x1 = Math.min(w, x + 4), y0 = Math.max(0, y - 3), y1 = Math.min(h, y + 4);
+            if (I[y1 * (w + 1) + x1] - I[y0 * (w + 1) + x1] - I[y1 * (w + 1) + x0] + I[y0 * (w + 1) + x0] > 0) cand.push(i);
+          }
+          for (let pass = 0; pass < 4 && cand.length; pass++) {
+            const add = [], keep = [];
+            for (const i of cand) {
+              const y = (i / w) | 0, x = i - y * w; let sum = 0, area = 0;
+              for (let yy = Math.max(0, y - 2); yy <= Math.min(h - 1, y + 2); yy++) for (let xx = Math.max(0, x - 2); xx <= Math.min(w - 1, x + 2); xx++) { area++; if (M[yy * w + xx] === 1) sum++; }
+              (sum > 0.6 * area ? add : keep).push(i);
+            }
+            if (!add.length) break;
+            for (const i of add) { M[i] = 1; S[i] = A(i) ? 2 : 3; }
+            cand = keep;
+          }
+        }
+        /* Cloth well inside the garment paints opaque, however thin the cut-out made it; the rim keeps its own alpha */
+        {
+          const I = new Uint32Array((w + 1) * (h + 1));
+          for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += M[y * w + x] === 1 ? 1 : 0; I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + row; } }
+          for (let i = 0; i < n; i++) {
+            if (S[i] !== 1 || A(i) >= 200) continue;
+            const y = (i / w) | 0, x = i - y * w, x0 = Math.max(0, x - 2), x1 = Math.min(w, x + 3), y0 = Math.max(0, y - 2), y1 = Math.min(h, y + 3);
+            if (I[y1 * (w + 1) + x1] - I[y0 * (w + 1) + x1] - I[y1 * (w + 1) + x0] + I[y0 * (w + 1) + x0] === (x1 - x0) * (y1 - y0)) S[i] = 2;
+          }
+        }
+        /* Soft edge: the silhouette's anti-aliased rim joins the garment; a rim against skin or another garment blends by how garment-like it is */
+        const m = new Uint8Array(n), mt = new Uint8Array(n);
+        for (let i = 0; i < n; i++) { if (M[i] === 1) m[i] = 255; else if (M[i] === 2) mt[i] = 255; }
+        const cl = (v) => Math.max(0, Math.min(1, v));
+        for (let i = w; i < n - w; i++) {
+          if (M[i] || !inside(i)) continue;
+          const kind = M[i - 1] | M[i + 1] | M[i - w] | M[i + w];
+          if (!kind) continue;
+          const soft = A(i) < minA ? 1 : cl((opts.maxC + 0.025 - C[i]) / 0.035) * cl((L[i] - opts.minL + 0.12) / 0.14) * cl((maxL + 0.12 - L[i]) / 0.14);
+          if (kind & 1) m[i] = Math.round(255 * soft); else mt[i] = A(i) < minA ? 255 : 128;
+        }
+        /* The garment's extent, which sets the scale of a pattern */
+        let bx0 = w, bx1 = -1, by0 = h, by1 = -1;
+        for (let i = 0; i < n; i++) if (M[i] === 1) { const y = (i / w) | 0, x = i - y * w; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; by1 = y; }
+        const ref = (mark) => { const hist = new Uint32Array(256); let c = 0; for (let i = 0; i < n; i++) if (M[i] === mark && S[i] !== 3) { hist[Math.min(255, (L[i] * 255) | 0)]++; c++; }
+          let acc = 0; for (let b = 0; b < 256; b++) { acc += hist[b]; if (acc >= c * 0.85) return Math.max(0.05, b / 255); } return 1; };
+        const Lq = new Uint16Array(n); for (let i = 0; i < n; i++) Lq[i] = Math.round(L[i] * 65535);
+        return { w, h, L: Lq, m, mt, S, ref: ref(1), refT: trimY ? ref(2) : 1, bx: bx0, by: by0, bw: Math.max(1, bx1 - bx0 + 1), bh: Math.max(1, by1 - by0 + 1) };
+      }
+
+      /* Landmarks, the same on him and on every flat top (L is the viewer's left): 0 the top of the collar or hood, 1 and 2 its sides, 3 the front of the neck,
+         4 and 5 the shoulders, 6 and 7 the armpits, 8 and 9 the hem's corners, 10 its middle, 11 to 14 the cuffs (outer, inner; left then right), 15 and 16 the waist,
+         18 to 21 the elbows (outer, inner), made halfway when not given. The body is a fan from the middle of the chest; each sleeve and the collar are their own. */
+      const TRI = [[22, 4, 1], [22, 1, 3], [22, 3, 2], [22, 2, 5], [22, 5, 7], [22, 7, 16], [22, 16, 9], [22, 9, 10], [22, 10, 8], [22, 8, 15], [22, 15, 6], [22, 6, 4],
+        [1, 0, 3], [0, 2, 3], [4, 18, 19], [4, 19, 6], [18, 11, 12], [18, 12, 19], [5, 20, 21], [5, 21, 7], [20, 13, 14], [20, 14, 21]];
+      const fillLm = (p) => {
+        p = p.slice();
+        const lerp = (a, b, t) => [p[a][0] + (p[b][0] - p[a][0]) * t, p[a][1] + (p[b][1] - p[a][1]) * t];
+        if (!p[18]) { p[18] = lerp(4, 11, 0.5); p[19] = lerp(6, 12, 0.5); p[20] = lerp(5, 13, 0.5); p[21] = lerp(7, 14, 0.5); }
+        p[22] = lerp(3, 10, 0.5);
+        return p;
+      };
+      /* For each pixel of his top, where it falls on the flat one: each triangle of him is mapped onto the same triangle of the garment;
+         cloth outside every triangle takes the nearest one's mapping, carried on past its edge */
+      function warp(an, dst, src) {
+        const w = an.w, h = an.h, n = w * h, D = fillLm(dst.map((q) => q && [q[0] * w, q[1] * h])), G = fillLm(src);
+        const tri = new Int8Array(n).fill(-1), map = new Float32Array(n * 2).fill(-1e4);
+        const inv = TRI.map(([a, b, c]) => {
+          const [x1, y1] = D[a], [x2, y2] = D[b], [x3, y3] = D[c], det = (y2 - y3) * (x1 - x3) + (x3 - x2) * (y1 - y3);
+          return Math.abs(det) < 1e-6 ? null : [x3, y3, (y2 - y3) / det, (x3 - x2) / det, (y3 - y1) / det, (x1 - x3) / det];
+        });
+        const queue = new Int32Array(n);
+        let qh = 0, qt = 0;
+        TRI.forEach(([a, b, c], k) => {
+          const q = inv[k]; if (!q) return;
+          const x0 = Math.max(0, Math.floor(Math.min(D[a][0], D[b][0], D[c][0]))), x1 = Math.min(w - 1, Math.ceil(Math.max(D[a][0], D[b][0], D[c][0])));
+          const y0 = Math.max(0, Math.floor(Math.min(D[a][1], D[b][1], D[c][1]))), y1 = Math.min(h - 1, Math.ceil(Math.max(D[a][1], D[b][1], D[c][1])));
+          for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+            const i = y * w + x; if (tri[i] >= 0) continue;
+            const l1 = q[2] * (x - q[0]) + q[3] * (y - q[1]), l2 = q[4] * (x - q[0]) + q[5] * (y - q[1]);
+            if (l1 >= -1e-4 && l2 >= -1e-4 && 1 - l1 - l2 >= -1e-4) { tri[i] = k; queue[qt++] = i; }
+          }
+        });
+        while (qh < qt) {
+          const i = queue[qh++], x = i % w, k = tri[i];
+          if (x > 0 && tri[i - 1] < 0) { tri[i - 1] = k; queue[qt++] = i - 1; }
+          if (x < w - 1 && tri[i + 1] < 0) { tri[i + 1] = k; queue[qt++] = i + 1; }
+          if (i >= w && tri[i - w] < 0) { tri[i - w] = k; queue[qt++] = i - w; }
+          if (i < n - w && tri[i + w] < 0) { tri[i + w] = k; queue[qt++] = i + w; }
+        }
+        for (let i = 0; i < n; i++) {
+          const k = tri[i]; if (k < 0 || !(an.m[i] || (an.mt && an.mt[i]))) continue;
+          const q = inv[k], x = i % w, y = (i / w) | 0, [a, b, c] = TRI[k];
+          const l1 = q[2] * (x - q[0]) + q[3] * (y - q[1]), l2 = q[4] * (x - q[0]) + q[5] * (y - q[1]), l3 = 1 - l1 - l2;
+          map[i * 2] = l1 * G[a][0] + l2 * G[b][0] + l3 * G[c][0];
+          map[i * 2 + 1] = l1 * G[a][1] + l2 * G[b][1] + l3 * G[c][1];
+        }
+        map.cx = G[22][0]; map.cy = G[22][1];
+        return map;
+      }
+
+      /* spec: { src: { data, w, h, lm: its landmarks } a flat garment, dst: his landmarks as fractions of the crop, to lay over this one, denim: true for a woven jean texture, a: rgb, b: rgb (the pattern's second colour), trim: rgb, kind: 'solid' | 'stripe-h' | 'stripe-v' | 'check', n: repeats across the garment, duty,
+         flat: how much of the cloth's texture is kept, 0..1, for light colours painted over a dark cloth } */
+      function paint(an, spec, o) {
+        const n = an.w * an.h, w = an.w, A = toLab(...spec.a, [0, 0, 0]), B = spec.b ? toLab(...spec.b, [0, 0, 0]) : null, T = spec.trim ? toLab(...spec.trim, [0, 0, 0]) : null;
+        const P = spec.n ? an.bw / spec.n : 1, DP = (spec.duty || 0.5) * P;
+        /* A square wave averaged over each pixel, so stripe edges are smooth at any scale */
+        const F = (x) => { const q = Math.floor(x / P); return q * DP + Math.min(x - q * P, DP); };
+        const cov = (x) => F(x + 1) - F(x);
+        const t = [0, 0, 0], fl = spec.flat || 1;
+        /* Transfer: the garment photographed flat (src, cropped to its outline) is laid over this one, outline to outline */
+        const S = spec.src, sd = S && S.data, mesh = sd && S.lm && spec.dst ? warp(an, spec.dst, S.lm) : null;
+        const sample = (sx, sy, out) => {
+          const x0 = Math.max(0, Math.min(S.w - 2, sx | 0)), y0 = Math.max(0, Math.min(S.h - 2, sy | 0)), fx = Math.min(1, Math.max(0, sx - x0)), fy = Math.min(1, Math.max(0, sy - y0));
+          let R = 0, G = 0, B = 0, Aw = 0;
+          for (let c = 0; c < 4; c++) {
+            const dx = c & 1, dy = c >> 1, wt = (dx ? fx : 1 - fx) * (dy ? fy : 1 - fy), q = ((y0 + dy) * S.w + x0 + dx) * 4, aw = (sd[q + 3] / 255) * wt; R += sd[q] * aw; G += sd[q + 1] * aw; B += sd[q + 2] * aw; Aw += aw;
+          }
+          if (Aw < 0.5) return false;
+          toLab(Math.round(R / Aw), Math.round(G / Aw), Math.round(B / Aw), out); return true;
+        };
+        /* Denim: a slow fade and a fine twill, so a painted jean does not read as felt */
+        const hash = (x, y) => { let hsh = (x * 374761393 + y * 668265263) | 0; hsh = (hsh ^ (hsh >>> 13)) * 1274126177 | 0; return ((hsh ^ (hsh >>> 16)) >>> 0) / 4294967295; };
+        const vnoise = (x, y) => { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+          const a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1); return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy; };
+        for (let i = 0, p = 0; i < n; i++, p += 4) {
+          const mb = an.m[i], mtv = T ? an.mt[i] : 0;
+          if (!mb && !mtv) continue;
+          const useB = mb >= mtv, k = (useB ? mb : mtv) / 255;
+          if (!useB) { t[0] = T[0]; t[1] = T[1]; t[2] = T[2]; }
+          else if (sd) {
+            const x = (i % w), y = (i / w) | 0;
+            let sx, sy;
+            if (mesh) { sx = mesh[i * 2]; sy = mesh[i * 2 + 1]; }
+            else { sx = ((x - an.bx) / an.bw) * (S.w - 1); sy = ((y - an.by) / an.bh) * (S.h - 1); }
+            let ok = sample(sx, sy, t);
+            /* Where this sleeve hangs past the flat one, the cloth beside its edge is mirrored in, so the weave carries on */
+            if (!ok) {
+              /* Toward the middle of the chest on the flat one (straight across without landmarks), to its edge, then as far again inside */
+              let ux = sx < S.w / 2 ? 1 : -1, uy = 0;
+              if (mesh) { const ex = mesh.cx - sx, ey = mesh.cy - sy, el = Math.hypot(ex, ey) || 1; ux = ex / el; uy = ey / el; }
+              for (let step = 1; step < S.w * 0.6; step++) {
+                const xx = Math.round(sx + ux * step), yy = Math.round(sy + uy * step);
+                if (xx < 0 || xx >= S.w || yy < 0 || yy >= S.h) continue;
+                if (sd[(yy * S.w + xx) * 4 + 3] > 160) { const d = Math.min(step, S.w * 0.18) + 2; ok = sample(xx + ux * d, yy + uy * d, t) || sample(xx + ux * 2, yy + uy * 2, t); break; }
+              }
+              /* A mirrored print would read backwards: where the stand-in is not plain cloth, the cloth's own colour is used */
+              if (ok && spec.plain && Math.abs(t[0] - A[0]) > 0.2) ok = false;
+            }
+            if (!ok) { t[0] = A[0]; t[1] = A[1]; t[2] = A[2]; }
+          }
+          else if (!B) { t[0] = A[0]; t[1] = A[1]; t[2] = A[2]; }
+          else {
+            const y = ((i / w) | 0) - an.by, x = (i % w) - an.bx;
+            const g = spec.kind === 'stripe-v' ? cov(x) : spec.kind === 'check' ? (cov(x) + cov(y)) / 2 : cov(y);
+            t[0] = A[0] + (B[0] - A[0]) * g; t[1] = A[1] + (B[1] - A[1]) * g; t[2] = A[2] + (B[2] - A[2]) * g;
+          }
+          if (spec.denim) { const x = (i % w) - an.bx, y = ((i / w) | 0) - an.by, q = an.bw / 380; t[0] *= 1 + 0.16 * (vnoise(x / (40 * q), y / (120 * q)) - 0.5) + 0.1 * (vnoise(x / (2.2 * q), y / (9 * q)) - 0.5); }
+          const r0 = an.S[i] === 3 ? 0.96 : an.L[i] / 65535 / (useB ? an.ref : an.refT), r = Math.min(1.08, 1 + (r0 - 1) * fl), Lt = t[0] * r, at = t[1] * r, bt = t[2] * r;
+          const l = (Lt + 0.3963377774 * at + 0.2158037573 * bt) ** 3, mm = (Lt - 0.1055613458 * at - 0.0638541728 * bt) ** 3, s = (Lt - 0.0894841775 * at - 1.291485548 * bt) ** 3;
+          const R = gam(4.0767416621 * l - 3.3077115913 * mm + 0.2309699292 * s), G = gam(-1.2684380046 * l + 2.6097574011 * mm - 0.3413193965 * s), Bl = gam(-0.0041960863 * l - 0.7034186147 * mm + 1.707614701 * s);
+          o[p] += (R - o[p]) * k; o[p + 1] += (G - o[p + 1]) * k; o[p + 2] += (Bl - o[p + 2]) * k;
+          /* Cloth paints opaque: a dark colour would otherwise let the page show through a thinned cut-out */
+          if (k >= 0.5 && (an.S[i] >= 2 || (an.S[i] && o[p + 3] >= 200))) o[p + 3] = 255;
+        }
+        return o;
+      }
+      return { analyse, paint, hex };
+    }
+    /* One picture: the crop, then each garment painted over it in turn */
+    function vfJob(api, cache, job) {
+      const src = new Uint8ClampedArray(job.data), o = new Uint8ClampedArray(src);
+      const get = (a, block) => {
+        let an = cache.get(a.akey);
+        if (an) cache.delete(a.akey); else an = api.analyse(src, job.w, job.h, a.opts, block);
+        cache.set(a.akey, an);
+        if (cache.size > 10) cache.delete(cache.keys().next().value);
+        return an;
+      };
+      for (const l of job.layers) { const an = get(l, l.block ? get(l.block).m : null); if (!job.prime) api.paint(an, l.spec, o); }
+      return o;
+    }
+    const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const urlOf = (name) => { const m = cssVar(name).match(/url\(["']?([^"')]+)/); return m ? m[1] : ''; };
+    const loadSheet = (src) => new Promise((ok, no) => { if (!src) { no(); return; } const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.onload = () => ok(im); im.onerror = no; im.src = src; });
+    const modelSheet = loadSheet(urlOf('--model')), garmSheet = loadSheet(urlOf('--garm'));
+    let ocSheetP = null;
+    const ocSheet = () => ocSheetP || (ocSheetP = loadSheet(urlOf('--offcut')));
+    modelSheet.catch(() => {});
+    garmSheet.catch(() => {});
+
+    const WEAR = -1, HINT = -0.5, ONVIEW = -0.1;
+    const tint = (() => {
+      const local = vfTint(), localCache = new Map(), made = new Map(), queue = [], primes = [];
+      let seq = 0;
+      /* Two lanes, each with a worker of its own: the first paints only what he is about to wear, so a thumbnail or
+         a piece being prepared never holds him up; the second does everything else */
+      const makeLane = () => {
+        const lane = { worker: null, busy: false, waiting: new Map() }, { waiting } = lane;
+        const fail = () => { lane.worker = null; waiting.forEach((w) => w.no()); waiting.clear(); };
+        try {
+        if ('OffscreenCanvas' in window && 'Worker' in window) {
+          const src = `const api = (${vfTint.toString()})(); const job = ${vfJob.toString()}; const cache = new Map();
+onmessage = async (e) => { const { id, w, h } = e.data;
+  try { const o = job(api, cache, e.data); if (e.data.prime) { postMessage({ id, blob: true }); return; } const c = new OffscreenCanvas(w, h); c.getContext('2d').putImageData(new ImageData(o, w, h), 0, 0);
+    postMessage({ id, blob: await c.convertToBlob(e.data.fast ? { type: 'image/png' } : { type: 'image/webp', quality: 0.9 }) });
+  } catch (err) { postMessage({ id, error: String(err) }); } };`;
+          const worker = lane.worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+          worker.onmessage = (e) => { const w = waiting.get(e.data.id); if (!w) return; waiting.delete(e.data.id); if (e.data.blob) w.ok(e.data.blob); else w.no(); };
+          worker.onerror = fail;
+        }
+        } catch (err) { lane.worker = null; }
+        return lane;
+      };
+      const lanes = [makeLane(), makeLane()];
+      const runLocal = (job) => new Promise((ok, no) => {
+        const o = vfJob(local, localCache, job), c = document.createElement('canvas');
+        c.width = job.w; c.height = job.h;
+        c.getContext('2d').putImageData(new ImageData(o, job.w, job.h), 0, 0);
+        c.toBlob((b) => (b ? ok(b) : no()), 'image/webp', 0.9);
+      });
+      const run = (lane, job) => (lane.worker ? new Promise((ok, no) => { const id = ++seq; lane.waiting.set(id, { ok, no }); lane.worker.postMessage({ id, ...job }, [job.data]); }) : runLocal(job));
+      const crop = (img, sx, sy, sw, sh, by = 1) => {
+        const c = document.createElement('canvas');
+        c.width = Math.round(sw * by); c.height = Math.round(sh * by);
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        return x.getImageData(0, 0, c.width, c.height);
+      };
+      /* One job at a time in each lane, by priority: WEAR, what he is changing into; HINT, what the pointer is resting on;
+         ONVIEW, the list being looked at, which both lanes share; 0, other pictures on screen; 1 to 3, what is being prepared. Without workers there is one lane, on the page itself */
+      const pump = () => {
+        const solo = !lanes.every((l) => l.worker);
+        for (const lane of lanes) {
+          if (solo && lanes.some((l) => l.busy)) return;
+          if (lane.busy) continue;
+          queue.sort((a, b) => a.pri - b.pri);
+          const mine = queue.length && (solo || lane !== lanes[0] || queue[0].pri < 0);
+          const q = mine ? queue.shift() : !solo && lane === lanes[0] ? primes.shift() : null;
+          if (!q) continue;
+          lane.busy = true;
+          q.go(lane).then(q.ok, q.no).finally(() => { lane.busy = false; pump(); });
+        }
+      };
+      const ask = (key, pri, build) => {
+        /* He changes into one piece at a time: a look the visitor has already moved past goes back to being prepared */
+        if (pri <= HINT) queue.forEach((o) => { if (o.key !== key && o.pri <= HINT && o.pri >= pri) o.pri = 1; });
+        const had = made.get(key);
+        if (had) { if (queue.includes(had.q)) { had.q.pri = Math.min(had.q.pri, pri); pump(); } return had.p; }
+        const q = { key, pri, go: async (lane) => {
+          /* PNG is several times quicker to write than WebP, so a picture somebody is waiting for is kept as one */
+          const blob = await run(lane, { ...(await build()), fast: q.pri <= 0 }), url = URL.createObjectURL(blob), pre = new Image();
+          pre.src = url;
+          if (pre.decode) await pre.decode().catch(() => {});
+          return url;
+        } };
+        const p = new Promise((ok, no) => { q.ok = ok; q.no = no; }).catch(() => null);
+        made.set(key, { p, q });
+        queue.push(q);
+        pump();
+        return p;
+      };
+      /* Preparation for a piece the visitor has moved past is dropped, so it never holds up the next one */
+      const forget = () => { for (let i = queue.length - 1; i >= 0; i--) if (queue[i].pri === 1 || queue[i].pri === 3) { const q = queue.splice(i, 1)[0]; made.delete(q.key); q.no(); } };
+      const hexOf = (name) => local.hex(cssVar(name));
+      const topOpts = (it) => ({ rows: TOP_ROWS, seeds: [[0.5, 0.4], [0.32, 0.45], [0.68, 0.45]], minL: 0.5, maxC: 0.035, solid: 101, armClip: !!it.short, trimMaxY: it.trim ? 0.55 : 0 });
+      const BOT = { seeds: [[0.44, 0.63], [0.56, 0.63], [0.44, 0.705], [0.56, 0.705]], minL: 0.1, maxL: 0.6, maxC: 0.045, solid: 101 };
+      /* On him, the trousers start below his chest and end at the hem, above his shoes */
+      const BOT_ON = { ...BOT, rows: 1854 / 1954, from: 0.47 };
+      const garmOpts = (it) => ({ seeds: [[0.5, 0.5], [0.5, 0.35], [0.5, 0.65]], minL: 0.45, maxC: 0.04, solid: 230, trimMaxY: it.trim ? 1 : 0 });
+      const topSpec = (it, j) => {
+        const a = hexOf(`--sw-${it.id}-${j}`), b = it.pat || it.trim ? hexOf(`--sw-${it.id}-${j}-t`) : null;
+        return it.pat ? { ...it.pat, a, b } : { a, trim: b };
+      };
+      const botSpec = (b, j) => {
+        const a = hexOf(`--sw-${BOTTOMS[b].id}-${j}`);
+        return BOTTOMS[b].denim ? { a, denim: true, flat: 0.5 } : { a, flat: a[0] + a[1] + a[2] > 450 ? 0.55 : 1 };
+      };
+      /* An Offcut piece: its flat photograph, cropped to its outline on the 2048-wide Offcut sheet */
+      const flats = new Map();
+      const flat = (it) => { if (!flats.has(it.id)) flats.set(it.id, cutFlat(it)); return flats.get(it.id); };
+      const cutFlat = async (it) => {
+        const img = await ocSheet(), [x0, y0, x1, y1] = it.oc, d = crop(img, x0, y0, x1 - x0, y1 - y0), w = d.width, h = d.height, a = d.data;
+        /* The cut-out's rim is darker than the cloth: two pixels of it are let go, and the cloth beside fills in */
+        const keep = new Uint8Array(w * h);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          let solid = true;
+          for (let dy = -2; dy <= 2 && solid; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h || a[(yy * w + xx) * 4 + 3] < 160) { solid = false; break; } }
+          keep[y * w + x] = solid;
+        }
+        for (let i = 0; i < w * h; i++) if (!keep[i]) a[i * 4 + 3] = 0;
+        return { data: a, w, h, lm: it.lm };
+      };
+      /* The crops match the CSS ones exactly: 513% x 108.19% of the model sheet, 320% x 212.5% of the garment sheet */
+      const model = (k, j, b, bj, pri = 0) => {
+        const it = TOPS[k], paintTop = !asShot('top', k, j), paintBottom = !asShot('bottom', b, bj);
+        if (!paintTop && !paintBottom) return Promise.resolve(null);
+        return ask(`m${k}.${j}.${b}.${bj}`, pri, async () => {
+          const img = await modelSheet, W = img.naturalWidth, H = img.naturalHeight, sw = W / 5.13, sh = H * FIG_CROP;
+          const d = crop(img, (FIG_X[it.fig] / 100) * (W - sw), H - sh, sw, sh), top = { akey: 't' + it.fig, opts: topOpts(it) }, layers = [];
+          if (paintTop) layers.push({ ...top, spec: it.oc ? { a: hexOf(`--sw-${it.id}-0`), plain: !it.two, src: await flat(it), dst: FIG_LM[it.fig] } : topSpec(it, j) });
+          if (paintBottom) layers.push({ akey: 'b' + it.fig, opts: BOT_ON, block: top, spec: botSpec(b, bj) });
+          return { w: d.width, h: d.height, data: d.data.buffer, layers };
+        });
+      };
+      /* While nobody is waiting, the first lane finds the top and the trousers on each figure, the slow half of a first change */
+      const prime = () => {
+        if ((navigator.hardwareConcurrency || 4) < 4) return;
+        [0, 1, 3, 2, 4].forEach((fig) => {
+          const it = TOPS.find((t) => t.fig === fig);
+          primes.push({ ok: () => {}, no: () => {}, go: async (lane) => {
+            const img = await modelSheet, W = img.naturalWidth, H = img.naturalHeight, sw = W / 5.13, sh = H * FIG_CROP;
+            const d = crop(img, (FIG_X[fig] / 100) * (W - sw), H - sh, sw, sh), top = { akey: 't' + fig, opts: topOpts(it) };
+            await run(lane, { prime: true, w: d.width, h: d.height, data: d.data.buffer, layers: [top, { akey: 'b' + fig, opts: BOT_ON, block: top }] });
+          } });
+        });
+        pump();
+      };
+      const garment = (k, j, pri = 0) => {
+        const it = TOPS[k];
+        if (it.oc || asShot('top', k, j)) return Promise.resolve(null);
+        return ask(`g${k}.${j}`, pri, async () => {
+          const img = await garmSheet, W = img.naturalWidth, H = img.naturalHeight, sw = W / 3.2, sh = H / 2.125, [gx, gy] = GARM_AT[it.garm];
+          const d = crop(img, (gx / 100) * (W - sw), (gy / 100) * (H - sh), sw, sh);
+          return { w: d.width, h: d.height, data: d.data.buffer, layers: [{ akey: 'g' + it.garm, opts: garmOpts(it), spec: topSpec(it, j) }] };
+        });
+      };
+      /* A picture of a bottom is his legs alone, from the waist to his shoes, at half size: a small job, so a whole arc of them is soon there */
+      const legs = (b, j, pri = 0) => (asShot('bottom', b, j) ? Promise.resolve(null) : ask(`l${b}.${j}`, pri, async () => {
+        const img = await modelSheet, u = img.naturalWidth / 2688, d = crop(img, 8 * u, 1094 * u, 524 * u, 1020 * u, 0.5);
+        return { w: d.width, h: d.height, data: d.data.buffer, layers: [{ akey: 'l', opts: { ...BOT, rows: 920 / 1020, seeds: [[0.4, 0.08], [0.6, 0.08], [0.3, 0.3], [0.7, 0.3]] }, spec: botSpec(b, j) }] };
+      }));
+      return { model, garment, legs, forget, prime };
+    })();
+
+    /* A picture of one piece: a card, a row of the range or the bar. It shows the sheet until its painted picture is ready;
+       a piece the sheet cannot show at all (a pattern, a bottom in another colour) waits hidden */
+    const wearOn = (el, url, fit = ['100% 100%', '0 0']) => {
+      if (url) { el.style.setProperty('--t-src', `url("${url}")`); el.style.setProperty('--t-size', fit[0]); el.style.setProperty('--t-pos', fit[1]); }
+      else ['--t-src', '--t-size', '--t-pos'].forEach((p) => el.style.removeProperty(p));
+    };
+    const LEGS_FIT = ['contain', 'center'];
+    const paintPiece = (el, part, idx, j, pri = 0) => {
+      const n = (el.vfSeq = (el.vfSeq || 0) + 1);
+      const file = part === 'top' && TOPS[idx].img, same = el.vfFor === part + idx;
+      el.vfFor = part + idx;
+      el.classList.toggle('is-legs', part === 'bottom');
+      el.classList.toggle('is-file', !!file);
+      if (file) { el.style.setProperty('--img', `url("${file}")`); wearOn(el, null); el.removeAttribute('data-wait'); return; }
+      if (part === 'top') { const [gx, gy] = GARM_AT[TOPS[idx].garm]; el.style.setProperty('--gx', gx + '%'); el.style.setProperty('--gy', gy + '%'); }
+      if (asShot(part, idx, j)) { wearOn(el, null); el.removeAttribute('data-wait'); return; }
+      /* Another colour of the piece already showing: the old one stays until the new one is ready */
+      if (!same && (part === 'bottom' || TOPS[idx].pat)) el.setAttribute('data-wait', '');
+      (part === 'top' ? tint.garment(idx, j, pri) : tint.legs(idx, j, pri)).then((url) => {
+        if (el.vfSeq !== n || !url) return;
+        wearOn(el, url, part === 'bottom' ? LEGS_FIT : undefined);
+        el.removeAttribute('data-wait');
+      });
+    };
+
+    /* ---------- The model: a scan line passes down him and leaves him in the new piece ---------- */
+    const makeFig = (el) => el && ({ el, cur: el.querySelector('[data-cur]'), next: el.querySelector('[data-next]'), grid: el.querySelector('[data-grid]'), scan: el.querySelector('[data-scan]'), shown: null, anims: [] });
+    const heroFig = makeFig(document.querySelector('[data-model]'));
+    const howFig = makeFig(document.querySelector('[data-how-model]'));
+    if (howFig) howFig.shown = 'h0';
+
+    /* look: { key, fig, url, label, from (0 for a new top; the waist for a new bottom, so only the legs are scanned), done } */
+    const tryOn = (f, look) => {
+      f.shown = look.key;
+      const mx = FIG_X[look.fig] + '%', from = look.from || 0, pc = (v) => (v * 100).toFixed(1) + '%';
+      f.el.setAttribute('aria-label', look.label);
+      f.anims.forEach((a) => a.cancel());
+      f.anims = [];
+      f.next.style.setProperty('--mx', mx);
+      wearOn(f.next, look.url);
+      f.el.style.setProperty('--mx-next', mx);
+      const done = () => {
+        f.cur.style.setProperty('--mx', mx);
+        wearOn(f.cur, look.url);
+        f.cur.classList.add('is-on');
+        f.anims.forEach((a) => a.cancel());
+        f.anims = [];
+        if (look.done) look.done();
+      };
+      if (still.matches || !('animate' in Element.prototype)) { done(); return; }
+      const h = f.next.offsetHeight, sweep = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = Math.round(950 - 320 * from), y = (t) => `translateY(${(h * (from + (1 - from) * t)).toFixed(1)}px)`;
+      const clip = f.next.animate([{ clipPath: `inset(0 0 ${pc(1 - from)} 0)` }, { clipPath: 'inset(0 0 0% 0)' }], { duration: dur, easing: sweep, fill: 'forwards' });
+      const grid = f.grid.animate([{ clipPath: `inset(${pc(from)} 0 ${pc(1 - from)} 0)` }, { clipPath: `inset(${pc(from)} 0 0% 0)`, offset: 0.5 }, { clipPath: 'inset(100% 0 0 0)' }], { duration: Math.round(dur * 1.15), easing: sweep });
+      const scan = f.scan.animate([
+        { transform: `${y(0)} scaleX(0.2)`, opacity: 0 },
+        { transform: `${y(0.06)} scaleX(1)`, opacity: 1, offset: 0.08 },
+        { transform: `${y(0.94)} scaleX(1)`, opacity: 1, offset: 0.92 },
+        { transform: `${y(1)} scaleX(0.2)`, opacity: 0 },
+      ], { duration: dur, easing: sweep });
+      f.anims = [clip, grid, scan];
+      if (!from) f.anims.push(f.next.animate([{ transform: 'scale(1.012)' }, { transform: 'scale(1)' }], { duration: 1250, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }));
+      clip.onfinish = done;
+    };
+
+    /* ---------- The outfit: a top and a bottom; the arc and the bar edit one of them at a time ---------- */
+    const outfit = { top: { k: 0, j: 0 }, bottom: { b: 0, j: 0 } };
+    const sizes = { top: 'M', bottom: 'M' };
+    /* The colour each piece was last picked in: its cards show it, and he puts it on in it */
+    const shade = { top: TOPS.map(() => 0), bottom: BOTTOMS.map(() => 0) }, rangeRows = new Map();
+    const setShade = (part, idx, j, pri = 0) => {
+      if (shade[part][idx] === j) return;
+      shade[part][idx] = j;
+      if (part === 'top') repaintCards(idx);
+      const row = rangeRows.get(part + idx);
+      if (row) { row.inputs[j].checked = true; paintPiece(row.pic, part, idx, j, pri); }
+    };
+    let mode = 'top';
+    const pieceOf = (part) => (part === 'top' ? TOPS[outfit.top.k] : BOTTOMS[outfit.bottom.b]);
+    const idxOf = (part) => (part === 'top' ? outfit.top.k : outfit.bottom.b);
+    const lookLabel = () => `The model wearing the ${TOPS[outfit.top.k].n} in ${spoken(TOPS[outfit.top.k].c[outfit.top.j])} with the ${BOTTOMS[outfit.bottom.b].n} in ${BOTTOMS[outfit.bottom.b].c[outfit.bottom.j]}`;
+    /* What is being prepared next: the other colours of the piece he has just put on */
+    const warm = (part) => setTimeout(() => {
+      tint.forget();
+      const { k, j } = outfit.top, { b, j: bj } = outfit.bottom;
+      if (part === 'top') {
+        TOPS[k].c.forEach((_, c) => { if (c !== j) { tint.model(k, c, b, bj, 1); tint.garment(k, c, 1); } });
+        /* and the pieces either side of him on the arc, in the colour they would arrive in */
+        const at = deck.findIndex((e) => e.part === 'top' && e.k === k);
+        if (at >= 0) [1, -1].forEach((d) => { const e = deck[mod(at + d, deck.length)]; if (e.part === 'top') tint.model(e.k, shade.top[e.k], b, bj, 1); });
+      }
+      else BOTTOMS[b].c.forEach((_, c) => { if (c !== bj) tint.model(k, j, b, c, 1); });
+    }, 300);
+    /* He is seen down to his knees while the tops are chosen, and steps back to be seen whole for the bottoms */
+    const showWhole = (part) => heroFig.el.classList.toggle('is-whole', part === 'bottom');
+    let dressSeq = 0, wanted = '';
+    const dress = (part) => {
+      showWhole(part);
+      const { k, j } = outfit.top, { b, j: bj } = outfit.bottom, key = `${k}.${j}.${b}.${bj}`;
+      if (heroFig.shown === key || wanted === key) return;
+      wanted = key;
+      const n = ++dressSeq;
+      tint.model(k, j, b, bj, WEAR).then((url) => {
+        if (n !== dressSeq) return;
+        wanted = '';
+        /* Without a painted picture (the sheet could not be read) he stays as he is */
+        if (!url && !(asShot('top', k, j) && asShot('bottom', b, bj))) return;
+        tryOn(heroFig, { key, fig: TOPS[k].fig, url, from: part === 'bottom' && heroFig.shown !== null ? 0.39 : 0, label: lookLabel(), done: () => warm(part) });
+      });
+    };
+
+    /* ---------- The bar: name, price and colour roll; nothing is sent until a shop is connected ---------- */
+    const buy = document.querySelector('[data-buy]');
+    if (PRICES) {
+      const el = (tag, cls, text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+      /* Delivery and returns, with its link in the footer */
+      document.querySelectorAll('template[data-shop]').forEach((t) => t.replaceWith(t.content));
+      /* The bar at the top speaks of the shop again */
+      const goLi = el('li'), goA = el('a', '', 'Delivery');
+      goA.href = '#delivery';
+      goLi.append(goA);
+      document.querySelector('[data-nav-links]').append(goLi);
+      document.querySelector('[data-nav-go]').textContent = 'Shop';
+      const line = el('p', 'buy__price'), ln = el('span', 'ln');
+      ln.dataset.roll = 'price';
+      line.append(ln);
+      buy.querySelector('.buy__name').after(line);
+      const add = el('button', 'btn buy__add', 'Add to bag');
+      add.type = 'submit';
+      buy.querySelector('[data-help]').before(add);
+      const sizeBox = buy.querySelector('[data-sizes]');
+      sizeBox.replaceWith(sizeBox.content);
+      document.querySelectorAll('[data-try]').forEach((b) => {
+        const [part, i] = b.dataset.try.split(':'), it = (part === 'bottom' ? BOTTOMS : TOPS)[Number(i)], price = el('p', 'sheet__price');
+        price.append(it.p ? priceText(it) : el('span', 'fill', priceText(it)));
+        b.before(price);
+      });
+    }
+    const rollHost = (name) => buy.querySelector(`[data-roll="${name}"]`);
+    const thumb = buy.querySelector('[data-thumb]');
+    const colourBox = buy.querySelector('[data-colours]');
+    const help = buy.querySelector('[data-help]');
+    let barKey = '', thumbSeen = false;
+
+    const roll = (host, text) => {
+      const old = host.lastElementChild;
+      if (old && old.textContent === text) return;
+      const nu = document.createElement('span');
+      nu.textContent = text;
+      if (still.matches || !old || !('animate' in Element.prototype)) { host.replaceChildren(nu); return; }
+      host.appendChild(nu);
+      const o = { duration: 620, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+      old.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-110%)' }], { ...o, fill: 'forwards' }).onfinish = () => old.remove();
+      nu.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }], o);
+    };
+    const picked = (name) => buy.querySelector(`input[name="${name}"]:checked`);
+    const swatchClass = (it) => (it.pat ? (it.pat.kind === 'check' ? 'sw--check' : 'sw--stripe') : '');
+    /* One colour to pick, in the bar or on a card of the range: a radio button, and its swatch as the label */
+    const colourPicks = (it, group) => it.c.map((name, j) => {
+      const input = Object.assign(document.createElement('input'), { type: 'radio', name: group, id: `${group}-${j}`, value: name, autocomplete: 'off' });
+      const label = document.createElement('label');
+      label.title = spoken(name);
+      label.htmlFor = input.id;
+      label.style.setProperty('--sw', `var(--sw-${it.id}-${j})`);
+      if (it.trim || it.pat || it.two) label.style.setProperty('--sw2', `var(--sw-${it.id}-${j}-t)`);
+      if (it.pat) label.className = swatchClass(it);
+      const text = document.createElement('span');
+      text.className = 'visually-hidden';
+      text.textContent = name;
+      label.append(text);
+      return [input, label];
+    });
+    const buildColours = (it) => colourBox.replaceChildren(...colourPicks(it, 'colour').flat());
+    function updateBar() {
+      const part = partOf(mode), it = pieceOf(part), j = outfit[part].j, key = part + idxOf(part), changed = key !== barKey;
+      barKey = key;
+      roll(rollHost('name'), it.n);
+      if (PRICES) roll(rollHost('price'), priceText(it));
+      paintPiece(thumb, part, idxOf(part), j, 0);
+      if (thumbSeen && changed && !still.matches) thumb.animate([{ transform: 'translateY(70%) scale(0.8)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      thumbSeen = true;
+      if (changed) {
+        buildColours(it);
+        help.textContent = '';
+        const size = buy.querySelector(`input[name="size"][value="${sizes[part]}"]`);
+        if (size) size.checked = true;
+      }
+      const sw = colourBox.querySelector(`#colour-${j}`);
+      if (sw) sw.checked = true;
+      roll(rollHost('colour'), 'Colour: ' + it.c[j]);
+      pairUpdate();
+    }
+    buy.addEventListener('change', (e) => {
+      help.textContent = '';
+      const part = partOf(mode);
+      if (e.target.name === 'size') { sizes[part] = e.target.value; return; }
+      if (e.target.name !== 'colour') return;
+      wearColour(part, Number(e.target.id.split('-')[1]));
+    });
+    /* Another colour of the piece he has on */
+    const wearColour = (part, j, pri) => {
+      outfit[part].j = j;
+      dress(part);
+      setShade(part, idxOf(part), j, pri);
+      updateBar();
+      if (part === 'bottom' && mode === 'bottom') { const at = deck.findIndex(matches); if (at >= 0 && deck[at].j !== null) goTo(at); }
+    };
+    buy.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!PRICES) return;
+      const it = pieceOf(partOf(mode));
+      if (!picked('size')) { help.textContent = 'Choose a size first.'; buy.querySelector('input[name="size"]').focus(); return; }
+      if (!it.p) { help.textContent = `The ${it.n} has no price yet, so it cannot go in the bag.`; return; }
+      if (!buy.dataset.endpoint) { help.textContent = 'Nothing was added: this shop is not connected yet.'; return; }
+      const btn = buy.querySelector('button[type="submit"]');
+      btn.setAttribute('aria-busy', 'true');
+      fetch(buy.dataset.endpoint, { method: 'POST', body: new FormData(buy) })
+        .then((r) => { help.textContent = r.ok ? `The ${it.n} is in your bag.` : 'That did not go through. Try again in a minute.'; })
+        .catch(() => { help.textContent = 'That did not go through. Try again in a minute.'; })
+        .finally(() => btn.removeAttribute('aria-busy'));
+    });
+    const sizeBar = () => document.documentElement.style.setProperty('--buy-h', buy.offsetHeight + 'px');
+    if ('ResizeObserver' in window) new ResizeObserver(sizeBar).observe(buy);
+    sizeBar();
+
+    /* ---------- The stylist: how the outfit scores, and what goes with the piece being chosen.
+       The weekly catalogue (data/catalogue.js) holds every piece with its tags; js/stylist.js holds the rules. ---------- */
+    const pairBox = document.querySelector('[data-pair]'), cat = window.VF_CATALOGUE, sty = window.VFStylist;
+    const matchLink = buy.querySelector('[data-match]');
+    const bySite = new Map(), sitePool = [];
+    if (cat && sty) for (const p of cat.products) if (p.site) { bySite.set(`${p.site.part}:${p.site.id}:${p.site.j}`, p); sitePool.push(p); }
+    const listOf = (part) => (part === 'top' ? TOPS : BOTTOMS);
+    const productOf = (part, idx, j) => bySite.get(`${part}:${listOf(part)[idx].id}:${j}`);
+    const pairEl = (name) => pairBox && pairBox.querySelector(`[data-pair-${name}]`);
+    if (pairBox && !(cat && sty)) pairBox.hidden = true;
+    let pairKey = '', pairSeen = false;
+    /* the list's pictures wait behind the hero's until the list is nearly on screen */
+    if (pairBox && 'IntersectionObserver' in window) new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting) || pairSeen) return;
+      pairSeen = true;
+      pairBox.querySelectorAll('.pair__thumb i').forEach((pic) => pic.vfArgs && paintPiece(pic, ...pic.vfArgs, ONVIEW));
+    }, { rootMargin: '0px 0px 50% 0px' }).observe(pairBox);
+    function pairUpdate() {
+      if (!pairBox || !cat || !sty) return;
+      const top = productOf('top', outfit.top.k, outfit.top.j), bot = productOf('bottom', outfit.bottom.b, outfit.bottom.j);
+      if (!top || !bot) { pairBox.hidden = true; matchLink.hidden = true; return; }
+      pairBox.hidden = false;
+      const r = sty.score(top, bot);
+      pairEl('n').textContent = r.score;
+      pairEl('label').textContent = r.label;
+      pairEl('why').replaceChildren(...r.reasons.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+      matchLink.hidden = false;
+      matchLink.querySelector('[data-match-n]').textContent = r.score;
+      /* what goes with the half being chosen: bottoms for a top, tops for a bottom */
+      const focus = partOf(mode) === 'top' ? top : bot, worn = focus === top ? bot : top, key = focus.id + '|' + worn.id;
+      if (key === pairKey) return;
+      pairKey = key;
+      pairEl('h').textContent = `Goes well with the ${focus.title}`;
+      pairEl('list').replaceChildren(...sty.recommend(focus, sitePool, 4).map((rec) => {
+        const p = rec.product, part = p.site.part, idx = listOf(part).findIndex((it) => it.id === p.site.id);
+        const li = document.createElement('li'), thumbBox = document.createElement('span'), pic = document.createElement('i'), name = document.createElement('span'), n = document.createElement('span');
+        li.className = 'pair__row'; thumbBox.className = 'pair__thumb'; name.className = 'pair__name'; n.className = 'pair__rn';
+        thumbBox.append(pic);
+        pic.vfArgs = [part, idx, p.site.j];
+        paintPiece(pic, part, idx, p.site.j, pairSeen ? 0 : 2);
+        const title = document.createElement('span'), colour = document.createElement('span');
+        title.textContent = p.title; colour.className = 'pair__col'; colour.textContent = spoken(p.colour);
+        name.append(title, colour);
+        n.textContent = rec.score;
+        n.setAttribute('aria-label', `Match ${rec.score} out of 100`);
+        li.append(thumbBox, name, n);
+        if (p === worn) {
+          const on = document.createElement('span');
+          on.className = 'pair__on'; on.textContent = 'Wearing';
+          li.append(on);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'link pair__wear'; btn.textContent = 'Wear';
+          btn.setAttribute('aria-label', `Wear the ${p.title} in ${spoken(p.colour)}`);
+          btn.addEventListener('click', () => wearPiece(part, idx, p.site.j));
+          li.append(btn);
+        }
+        return li;
+      }));
+    }
+    /* Wearing a suggestion changes the other half on him and goes back up to see it */
+    const wearPiece = (part, idx, j) => {
+      if (part === 'top') outfit.top = { k: idx, j };
+      else outfit.bottom = { b: idx, j };
+      setShade(part, idx, j);
+      if (partOf(mode) === part) { const at = deck.findIndex(matches); if (at >= 0) goTo(at); }
+      updateBar();
+      dress(part);
+      fit.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+    };
+
+    /* ---------- The arc: the tops, or the bottoms, repeated so it loops ---------- */
+    const fit = document.querySelector('.fit');
+    const stage = fit.querySelector('[data-stage]');
+    const arcList = stage.querySelector('.arc');
+    /* With few bottoms, each colour of one is a card of its own, so the arc stays full */
+    const DECKS = {
+      top: TOPS.flatMap((it, k) => (it.drop ? [] : [{ part: 'top', k }])),
+      offcut: TOPS.flatMap((it, k) => (it.drop === 'offcut' ? [{ part: 'top', k }] : [])),
+      bottom: BOTTOMS.length >= 3 ? BOTTOMS.map((_, b) => ({ part: 'bottom', b, j: null })) : BOTTOMS.flatMap((it, b) => it.c.map((_, j) => ({ part: 'bottom', b, j }))),
+    };
+    const matches = (e) => (e.part === 'top' ? e.k === outfit.top.k : e.b === outfit.bottom.b && (e.j === null || e.j === outfit.bottom.j));
+    let deck = [], cards = [], N = 0, HALF = 0;
+    const XS_DESK = [0, 0.215, 0.345, 0.432, 0.49, 0.52], XS_PHONE = [0, 0.36, 0.5, 0.56, 0.6, 0.62];
+    let modelReady = false;
+    let pos = 0, target = 0, dragging = false, intro = still.matches ? 1 : 0, W = 0, H = 0, raf = 0, drag = null, wasDrag = false, wheelAcc = 0, wheelAt = 0;
+    const cardFor = (e, dup, pri) => {
+      const li = document.createElement('li');
+      li.className = 'card';
+      if (dup) { li.setAttribute('aria-hidden', 'true'); li.dataset.dup = ''; }
+      const g = document.createElement('span'), pic = document.createElement('i'), txt = document.createElement('span'), name = document.createElement('span'), sub = document.createElement('span');
+      g.className = 'card__g'; txt.className = 'card__txt'; name.className = 'card__name'; sub.className = 'card__price';
+      if (e.part === 'top') { const it = TOPS[e.k]; name.textContent = it.n; sub.textContent = priceText(it); paintPiece(pic, 'top', e.k, shade.top[e.k], pri); }
+      else { const it = BOTTOMS[e.b]; name.textContent = it.n; sub.classList.toggle('is-colour', e.j !== null); sub.textContent = e.j === null ? priceText(it) : it.c[e.j]; paintPiece(pic, 'bottom', e.b, e.j ?? shade.bottom[e.b], pri); }
+      g.append(pic);
+      txt.append(name);
+      if (PRICES || sub.classList.contains('is-colour')) txt.append(sub);
+      li.append(g, txt);
+      li.vfEntry = e;
+      return li;
+    };
+    /* pri: 2 for the arc dealt at load, 0 for one dealt by the switch, which is on screen now */
+    const buildArc = (pri = 2) => {
+      deck = DECKS[mode];
+      const R = Math.max(2, Math.ceil(10 / deck.length));
+      cards = [];
+      for (let r = 0; r < R; r++) deck.forEach((e) => cards.push(cardFor(e, r > 0, pri)));
+      arcList.replaceChildren(...cards);
+      N = cards.length;
+      HALF = N / 2;
+      cards.forEach((card, i) => card.addEventListener('click', () => {
+        if (wasDrag) { wasDrag = false; return; }
+        target = Math.round(pos + (mod(i - pos + HALF, N) - HALF));
+        kick();
+        settle();
+      }));
+      cards.forEach((card) => hintOn(card, () => card.vfEntry));
+      pos = target = Math.max(0, deck.findIndex(matches));
+    };
+    /* The card of a top shows the colour it was picked in */
+    const repaintCards = (k) => cards.forEach((c) => { const e = c.vfEntry; if (e.part === 'top' && e.k === k) paintPiece(c.querySelector('i'), 'top', k, shade.top[k], 0); });
+    const choose = (e) => {
+      if (e.part === 'top') {
+        if (e.k !== outfit.top.k) outfit.top = { k: e.k, j: shade.top[e.k] };
+      } else { outfit.bottom = { b: e.b, j: e.j ?? shade.bottom[e.b] }; setShade('bottom', e.b, outfit.bottom.j); }
+      updateBar();
+      dress(e.part);
+    };
+
+    /* He starts changing as soon as it is known which piece will stop in front, not once the arc has come to rest */
+    let settleT = 0;
+    const settle = (wait = 0) => {
+      clearTimeout(settleT);
+      if (wait) { settleT = setTimeout(settle, wait); return; }
+      if (!modelReady || dragging) return;
+      const e = deck[mod(Math.round(target), deck.length)];
+      if (!matches(e)) choose(e);
+    };
+    /* A piece the pointer rests on, or that has the focus, is painted ahead of the click */
+    const hint = (e) => {
+      if (!modelReady) return;
+      const { top, bottom } = outfit;
+      if (e.part === 'top') tint.model(e.k, shade.top[e.k], bottom.b, bottom.j, HINT);
+      else tint.model(top.k, top.j, e.b, e.j ?? shade.bottom[e.b], HINT);
+    };
+    const hintOn = (el, entry) => {
+      let t = 0;
+      const soon = () => { clearTimeout(t); t = setTimeout(() => hint(entry()), 80); }, off = () => clearTimeout(t);
+      el.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') soon(); });
+      el.addEventListener('pointerleave', off);
+      el.addEventListener('focus', soon);
+      el.addEventListener('blur', off);
+    };
+
+    const xs = () => (phone.matches ? XS_PHONE : XS_DESK);
+    const xAt = (a) => { const t = xs(), i = Math.min(4, Math.floor(a)), f = Math.min(1, a - i); return (t[i] + (t[i + 1] - t[i]) * f) * W; };
+    const head = fit.querySelector('.fit__head');
+    const measure = () => {
+      const ph = phone.matches;
+      W = Math.min(stage.clientWidth, 1600);
+      H = stage.clientHeight;
+      const fr = fit.getBoundingClientRect(), hr = head.getBoundingClientRect();
+      const headBottom = hr.bottom - fr.top;
+      let mh = ph ? Math.min(innerHeight * 0.62, innerWidth * 1.28) : Math.min(innerHeight * 0.78, innerWidth * 0.62, 860);
+      /* Where the headline plate would cover his head, he stands shorter */
+      if (hr.right - fr.left > fr.width / 2 - (mh * 0.385) / 2 - 12) {
+        const beside = (fr.width / 2 - (hr.right - fr.left) - 12) / 0.1925, below = H - headBottom - 16;
+        mh = Math.min(mh, Math.max(beside, below));
+      }
+      let cw = ph ? Math.min(innerWidth * 0.3, 170) : Math.min(innerWidth * 0.148, H * 0.33, 240);
+      const room = H - headBottom - 32;
+      if (cw * 1.42 > room) cw = Math.max(80, room / 1.42);
+      const ch = cw * 1.42;
+      /* The arc sits just past halfway down, and never under the plate */
+      const arcY = Math.min(H - ch / 2 - 16, Math.max(H * 0.56, headBottom + ch / 2 + 16));
+      fit.style.setProperty('--CW', cw.toFixed(1) + 'px');
+      fit.style.setProperty('--MH', mh.toFixed(1) + 'px');
+      fit.style.setProperty('--arc-y', arcY.toFixed(1) + 'px');
+      /* Seen whole: from under the bar at the top, or under the headline plate where it is over him, down to the floor, or to the buttons where they are in front of him */
+      const mid = fr.width / 2, cr = fit.querySelector('.fit__cats').getBoundingClientRect(), navB = document.querySelector('.nav__bar').offsetHeight + (ph ? 8 : 16);
+      const floor = (half) => (cr.right - fr.left > mid - half ? H - (cr.top - fr.top) + 12 : 20);
+      const tall = (top, half) => H - top - floor(half);
+      const wide = 0.385 / 1.4368 / 2;
+      let whole = tall(navB + 8, H * wide);
+      if (hr.right - fr.left > mid - whole * wide - 12) whole = Math.max(tall(headBottom + 8, H * wide), Math.min(whole, (mid - (hr.right - fr.left) - 12) / wide));
+      whole = Math.min(whole, 1100);
+      fit.style.setProperty('--whole-k', (whole / (mh * 1.4368)).toFixed(4));
+      fit.style.setProperty('--whole-y', (mh - whole - floor(whole * wide)).toFixed(1) + 'px');
+    };
+    /* The arc moves by the clock, not by the frame, so it takes as long on a slow screen as on a fast one */
+    let frameAt = 0;
+    const frame = (now) => {
+      raf = 0;
+      const beats = frameAt ? Math.min(6, Math.max(0, now - frameAt) / (1000 / 60)) : 1;
+      frameAt = now;
+      if (!dragging) pos += (target - pos) * (still.matches ? 1 : 1 - Math.pow(0.89, beats));
+      if (!dragging && Math.abs(target - pos) < 0.0005) pos = target;
+      intro = still.matches ? 1 : Math.min(1, intro + 0.012 * beats);
+      const ie = 1 - Math.pow(1 - intro, 3);
+      cards.forEach((card, i) => {
+        const u = mod(i - pos + HALF, N) - HALF, a = Math.abs(u), sg = Math.sign(u);
+        let s, z, op, ry, blur = 0;
+        if (a < 1) { s = 0.55 + 0.45 * a; z = -260 * (1 - a); op = a; ry = -sg * 16 * a; }
+        else { s = 1 / (1 + 0.3 * Math.pow(a - 1, 1.15)); z = -110 * (a - 1); op = 1; ry = -sg * (16 + 9 * Math.min(2, a - 1)); blur = Math.max(0, a - 1.6) * 2.4; }
+        if (a > 3.4) op = Math.max(0, 1 - (a - 3.4) / 0.8);
+        op *= ie;
+        const x = sg * xAt(a) * ie, y = -(1 - s) * H * 0.04;
+        card.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) perspective(1300px) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${(s * (0.6 + 0.4 * ie)).toFixed(4)})`;
+        card.style.opacity = op.toFixed(3);
+        card.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : '';
+        card.style.zIndex = a < 1 ? 1 : Math.round(100 - 10 * a);
+        card.style.visibility = op < 0.01 ? 'hidden' : '';
+      });
+      if (modelReady && !dragging && Math.abs(target - pos) < 0.02) {
+        const e = deck[mod(Math.round(target), deck.length)];
+        if (!matches(e)) choose(e);
+        else if (heroFig.shown === null) dress(partOf(mode));
+      }
+      if (dragging || pos !== target || intro < 1) raf = requestAnimationFrame(frame);
+      else frameAt = 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    /* A short wait, so stepping quickly past pieces does not put each of them on him */
+    const step = (d) => { target = Math.round(target) + d; kick(); settle(140); };
+    const goTo = (at) => {
+      let bu = 99;
+      for (let i = at; i < N; i += deck.length) { const u = mod(i - pos + HALF, N) - HALF; if (Math.abs(u) < Math.abs(bu)) bu = u; }
+      target = Math.round(pos + bu);
+      kick();
+    };
+
+    /* ---------- Tops or bottoms: the switch deals the other set onto the arc ---------- */
+    const cats = [...fit.querySelectorAll('input[name="cat"]')];
+    const setMode = (m) => {
+      if (m === mode) return;
+      mode = m;
+      showWhole(partOf(m));
+      cats.forEach((c) => { c.checked = c.value === m; });
+      buildArc(0);
+      intro = still.matches ? 1 : 0;
+      stage.setAttribute('aria-label', `${{ top: 'Tops', offcut: 'The Offcut drop', bottom: 'Bottoms' }[m]} on the arc. Use the left and right arrow keys to turn it, or pick one in the range below.`);
+      updateBar();
+      warm(partOf(m));
+      kick();
+    };
+    cats.forEach((c) => c.addEventListener('change', () => { if (c.checked) setMode(c.value); }));
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      drag = { id: e.pointerId, x0: e.clientX, p0: pos, lx: e.clientX, lt: e.timeStamp, v: 0, moved: false };
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0;
+      if (!drag.moved && Math.abs(dx) > 6) {
+        drag.moved = true;
+        dragging = true;
+        stage.classList.add('is-dragging');
+        stage.setPointerCapture(e.pointerId);
+      }
+      if (!drag.moved) return;
+      pos = drag.p0 - dx / (xs()[1] * W);
+      const dt = e.timeStamp - drag.lt;
+      if (dt > 0) drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / dt) * 0.4;
+      drag.lx = e.clientX;
+      drag.lt = e.timeStamp;
+      kick();
+    });
+    const release = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) {
+        const flick = e.timeStamp - drag.lt > 90 ? 0 : drag.v;
+        target = Math.round(pos - flick * 3.2);
+        dragging = false;
+        stage.classList.remove('is-dragging');
+        kick();
+        settle();
+      }
+      wasDrag = drag.moved;
+      drag = null;
+    };
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      wheelAcc += e.deltaX;
+      const now = performance.now();
+      if (Math.abs(wheelAcc) > 60 && now - wheelAt > 260) { step(Math.sign(wheelAcc)); wheelAcc = 0; wheelAt = now; }
+    }, { passive: false });
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    fit.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
+    document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => {
+      const [part, i] = b.dataset.try.split(':'), idx = Number(i);
+      setMode(part);
+      const at = deck.findIndex((e) => (part !== 'bottom' ? e.k === idx : e.b === idx && (e.j === null || e.j === shade.bottom[idx])));
+      if (at >= 0) { goTo(at); settle(); }
+      fit.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+      stage.focus({ preventScroll: true });
+    }));
+    document.querySelectorAll('[data-try]').forEach((b) => hintOn(b, () => {
+      const [part, i] = b.dataset.try.split(':'), idx = Number(i);
+      return part === 'bottom' ? { part, b: idx, j: null } : { part: 'top', k: idx };
+    }));
+    /* The colours on each card of the range. Picking one repaints that card, and him if he has the piece on;
+       "Try it on" then puts the piece on him in that colour. A piece in one colour keeps its plain swatch */
+    document.querySelectorAll('[data-sheet] > li').forEach((li) => {
+      const [set, i] = li.querySelector('[data-try]').dataset.try.split(':'), part = partOf(set), idx = Number(i), it = listOf(part)[idx];
+      if (it.c.length < 2) return;
+      const box = document.createElement('div'), pic = li.querySelector('.sheet__thumb i'), picks = colourPicks(it, `shade-${part}${idx}`), inputs = picks.map((p) => p[0]);
+      box.className = 'sheet__shades';
+      box.setAttribute('role', 'radiogroup');
+      box.setAttribute('aria-label', `Colour of the ${it.n}`);
+      box.append(...picks.flat());
+      inputs[shade[part][idx]].checked = true;
+      if (!pic.dataset.paint) pic.vfFor = part + idx;
+      box.addEventListener('change', (e) => {
+        const j = inputs.indexOf(e.target);
+        if (idxOf(part) === idx) wearColour(part, j, ONVIEW);
+        else setShade(part, idx, j, ONVIEW);
+      });
+      /* The other colours are painted as soon as the pointer or the focus reaches the swatches */
+      const ahead = () => it.c.forEach((_, j) => { if (!asShot(part, idx, j)) (part === 'top' ? tint.garment : tint.legs)(idx, j, 0); });
+      box.addEventListener('pointerenter', ahead, { once: true });
+      box.addEventListener('focusin', ahead, { once: true });
+      li.querySelector('.sheet__swatches').replaceWith(box);
+      rangeRows.set(part + idx, { inputs, pic });
+    });
+    /* The range's filter: every piece is in one list, and carries the kinds it answers to in data-kind */
+    const filter = document.querySelector('[data-filter]'), pieces = [...document.querySelectorAll('[data-sheet] > li')];
+    const kindIs = (li, kind) => kind === 'all' || li.dataset.kind.split(' ').includes(kind);
+    const applyFilter = (said = true) => {
+      const kind = filter.querySelector('input:checked').value;
+      pieces.forEach((li) => { li.hidden = !kindIs(li, kind); });
+      if (said) document.querySelector('[data-filter-said]').textContent = `Showing ${pieces.filter((li) => !li.hidden).length} of ${pieces.length} pieces`;
+    };
+    filter.querySelectorAll('input').forEach((i) => { i.nextElementSibling.querySelector('[data-count]').textContent = pieces.filter((li) => kindIs(li, i.value)).length; });
+    filter.addEventListener('change', () => applyFilter());
+    /* A reload can bring back the filter that was picked before it */
+    applyFilter(false);
+    /* The range's painted pictures */
+    const paintRange = (pri) => document.querySelectorAll('[data-paint]').forEach((el) => { const [part, i] = el.dataset.paint.split(':'); paintPiece(el, part, Number(i), shade[part][Number(i)], pri); });
+    paintRange(2);
+    /* and ahead of everything else being prepared once the list is nearly on screen */
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); paintRange(ONVIEW); } }, { rootMargin: '0px 0px 50% 0px' });
+      near.observe(document.querySelector('[data-sheet]'));
+    }
+
+    const onResize = () => { measure(); kick(); };
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(onResize); ro.observe(fit); ro.observe(head); }
+    else addEventListener('resize', onResize, { passive: true });
+    phone.addEventListener('change', onResize);
+    if (document.fonts) document.fonts.ready.then(onResize);
+    const ready = () => {
+      modelReady = true;
+      kick();
+      /* The bottoms arc, and him in each bottom, are prepared once the first scan is done, so the switch answers at once */
+      setTimeout(() => BOTTOMS.forEach((it, b) => it.c.forEach((_, j) => { if (!asShot('bottom', b, j)) { tint.legs(b, j, 2); tint.model(outfit.top.k, outfit.top.j, b, j, 3); } })), 900);
+      /* So is the Offcut sheet, so the first Offcut piece does not wait for a download */
+      setTimeout(() => { ocSheet().catch(() => {}); tint.prime(); }, 900);
+    };
+    modelSheet.then(ready, ready);
+    buildArc();
+    updateBar();
+    measure();
+    kick();
+
+    /* ---------- How a piece goes on: the figure changes as each step is read ---------- */
+    const steps = [...document.querySelectorAll('.how__step')];
+    if (howFig && steps.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        steps.forEach((s) => s.classList.toggle('is-active', s === e.target));
+        howShow(Number(e.target.dataset.k));
+      }), { rootMargin: phone.matches ? '-62% 0px -28% 0px' : '-45% 0px -45% 0px' });
+      steps.forEach((s) => io.observe(s));
+    }
+    /* Each step shows a plain piece; the colour step's piece is shown in the colour picked beside it */
+    const howBox = document.querySelector('[data-how-colours]'), HOW_K = 3, howPiece = (k) => TOPS.findIndex((t) => t.fig === k && !t.pat && !t.oc);
+    let howJ = 0, howSeq = 0, howAhead = () => {};
+    function howShow(k) {
+      /* the colour step's other colours are prepared once it is reached */
+      if (k === HOW_K) howAhead();
+      const idx = howPiece(k), it = TOPS[idx], j = k === HOW_K ? howJ : 0, key = `h${k}.${j}`, n = ++howSeq;
+      if (!howFig || howFig.shown === key) return;
+      const label = `The model wearing the ${it.n}${j ? ' in ' + spoken(it.c[j]) : ''}`;
+      if (!j) { tryOn(howFig, { key, fig: k, url: null, label }); return; }
+      tint.model(idx, j, 0, 0, ONVIEW).then((url) => { if (n === howSeq && url) tryOn(howFig, { key, fig: k, url, label }); });
+    }
+    if (howBox && howFig) {
+      const idx = howPiece(HOW_K), it = TOPS[idx], picks = colourPicks(it, 'shade-how'), inputs = picks.map((p) => p[0]);
+      howBox.setAttribute('role', 'radiogroup');
+      howBox.setAttribute('aria-label', `Colour of the ${it.n} in this example`);
+      howBox.append(...picks.flat());
+      inputs[0].checked = true;
+      howBox.addEventListener('change', (e) => {
+        howJ = inputs.indexOf(e.target);
+        steps.forEach((s) => s.classList.toggle('is-active', s === howBox.closest('.how__step')));
+        howShow(HOW_K);
+      });
+      /* The other colours are painted as soon as the pointer or the focus reaches them */
+      let asked = 2;
+      const ahead = (pri) => { if (pri >= asked) return; asked = pri; it.c.forEach((_, j) => { if (j) tint.model(idx, j, 0, 0, pri); }); };
+      howAhead = () => ahead(1);
+      howBox.addEventListener('pointerenter', () => ahead(0), { once: true });
+      howBox.addEventListener('focusin', () => ahead(0), { once: true });
+    }
+  })();
+  </script>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

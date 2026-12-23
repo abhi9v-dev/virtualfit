@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-17",
+  "findings": {
+    "fonts": "none in virtualfit/ (new folder); the brief names no faces",
+    "palette": "none in virtualfit/; the brief's frosted glass was replaced at the user's request",
+    "motion": "none; the brief's arc, scan and rolling text are rebuilt in plain JS with the Web Animations API",
+    "spacing": "none",
+    "framework": "none: a static page beside site/ and offcut/, no package.json in virtualfit/"
+  },
+  "preserve": ["the brief's three image assets", "the brief's five products, prices and colours", "the arc maths, scan timings and input rules from the brief"],
+  "introduce": ["Loom tokens.css and base.css", "index.html", "styles.css"]
+}

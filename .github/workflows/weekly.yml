@@ -1,0 +1,31 @@
+# The weekly refresh, free on GitHub Actions: every Monday at 06:00 in India it downloads the store feeds,
+# keeps the top 20 of each kind per store, retires last week's pieces and commits the new catalogue.
+# Cloudflare Pages then publishes the commit. It can also be started by hand from the Actions tab.
+name: Weekly refresh
+on:
+  schedule:
+    - cron: '30 0 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download this week's feeds
+        run: node pipeline/fetch-feeds.mjs
+        env:
+          VF_FEEDS: ${{ secrets.VF_FEEDS }}
+      - name: Refresh the catalogue
+        run: node pipeline/refresh.mjs
+      - name: Save it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Weekly refresh $(date -u +%G-W%V)"
+          git push
